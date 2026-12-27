@@ -136,6 +136,7 @@
         ['projects', 'things I have built'],
         ['education', 'where I studied'],
         ['achievements', 'a few highlights'],
+        ['news', 'latest tech headlines'],
         ['contact', 'say hi'],
         ['theme', 'toggle light / dark'],
         ['clear', 'clear the screen (or Ctrl+L)']
@@ -159,6 +160,7 @@
       '<span class="o-y">★</span> JEE Advanced AIR 4159 · KVPY AIR 908 · WBJEE Rank 43',
       '<span class="o-y">★</span> HRD Ministry commendation for academic excellence'
     ].join('\n'),
+    news: () => { setTimeout(() => { location.href = 'news/'; }, 500); return '<span class="o-g">opening ~/news…</span>'; },
     contact: () => [
       `<span class="o-k">email</span>     ${link('mailto:pritam.ghosh2411@gmail.com', 'pritam.ghosh2411@gmail.com')}`,
       `<span class="o-k">github</span>    ${link('https://github.com/blueRonyHazard', 'github.com/blueRonyHazard')}`,
