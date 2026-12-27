@@ -1,0 +1,985 @@
+{
+ "updated": "2026-12-27T23:20:06Z",
+ "failed": [],
+ "items": [
+  {
+   "title": "Pulling Up the Ladder, Locking Down the Future",
+   "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+   "discuss": "https://news.ycombinator.com/item?id=51074546",
+   "points": 774,
+   "comments": 363,
+   "published": "2026-12-27T15:02:38Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+   "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+   "discuss": "https://news.ycombinator.com/item?id=51065904",
+   "points": 574,
+   "comments": 45,
+   "published": "2026-12-26T20:01:22Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "New Collision Attacks on SHA-512",
+   "url": "https://eprint.iacr.org/2026/3595",
+   "discuss": "https://news.ycombinator.com/item?id=51072633",
+   "points": 519,
+   "comments": 164,
+   "published": "2026-12-27T11:10:56Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+   "url": "https://www.nippon.com/en/articles/-/58275",
+   "discuss": "https://news.ycombinator.com/item?id=51072023",
+   "points": 482,
+   "comments": 246,
+   "published": "2026-12-27T09:16:39Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Asahi Linux Progress Linux 7.4",
+   "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+   "discuss": "https://news.ycombinator.com/item?id=51072336",
+   "points": 432,
+   "comments": 178,
+   "published": "2026-12-27T10:13:54Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+   "url": "http://chunkofcoal.com/posts/gpu-json/",
+   "discuss": "https://news.ycombinator.com/item?id=51075712",
+   "points": 401,
+   "comments": 79,
+   "published": "2026-12-27T16:51:00Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+   "url": "https://news.ycombinator.com/item?id=51073273",
+   "discuss": "https://news.ycombinator.com/item?id=51073273",
+   "points": 337,
+   "comments": 353,
+   "published": "2026-12-27T12:48:39Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "discuss": "https://news.ycombinator.com/item?id=51073598",
+   "points": 329,
+   "comments": 247,
+   "published": "2026-12-27T13:29:24Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "I spent 4 days trying to fake a human mouse",
+   "url": "https://sylvestre.dev/blog/human-mouse-movement",
+   "discuss": "https://news.ycombinator.com/item?id=51035710",
+   "points": 324,
+   "comments": 93,
+   "published": "2026-12-24T10:27:21Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+   "url": "https://tinyapps.org/",
+   "discuss": "https://news.ycombinator.com/item?id=51073734",
+   "points": 289,
+   "comments": 56,
+   "published": "2026-12-27T13:45:12Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "He was one of the world’s most wanted men, so he bought a west African country",
+   "url": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
+   "discuss": "https://news.ycombinator.com/item?id=51072509",
+   "points": 274,
+   "comments": 135,
+   "published": "2026-12-27T10:48:46Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Dav1d 1.6.0 Concorde",
+   "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+   "discuss": "https://news.ycombinator.com/item?id=51071146",
+   "points": 251,
+   "comments": 50,
+   "published": "2026-12-27T06:48:48Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+   "url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and",
+   "discuss": "https://news.ycombinator.com/item?id=51070087",
+   "points": 217,
+   "comments": 424,
+   "published": "2026-12-27T03:47:52Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Model_Citizens: 40th Chaos Communication Congress",
+   "url": "https://events.ccc.de/congress/2026/infos/startpage.html",
+   "discuss": "https://news.ycombinator.com/item?id=51074580",
+   "points": 202,
+   "comments": 97,
+   "published": "2026-12-27T15:05:27Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "New stool test detects 90% of colorectal cancer cases",
+   "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+   "discuss": "https://news.ycombinator.com/item?id=51076855",
+   "points": 199,
+   "comments": 72,
+   "published": "2026-12-27T18:46:34Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "AI debt insurance cost surges to record level",
+   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+   "discuss": "https://news.ycombinator.com/item?id=51077249",
+   "points": 139,
+   "comments": 74,
+   "published": "2026-12-27T19:28:49Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Windows 3.1 source code leaked",
+   "url": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+   "discuss": "https://news.ycombinator.com/item?id=51075782",
+   "points": 132,
+   "comments": 27,
+   "published": "2026-12-27T16:58:30Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "\"I Built a Camera Lens That Works Like the Human Eye\" [video]",
+   "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+   "discuss": "https://news.ycombinator.com/item?id=51023882",
+   "points": 132,
+   "comments": 13,
+   "published": "2026-12-23T14:53:05Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Tailremote, a WebRTC desktop streaming that fits on a floppy",
+   "url": "https://github.com/LewisOrton/tailremote",
+   "discuss": "https://news.ycombinator.com/item?id=51036693",
+   "points": 113,
+   "comments": 35,
+   "published": "2026-12-24T12:27:54Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "The anime girl blocking bots from websites",
+   "url": "https://www.keyspace.blog/p/the-anime-girl-protecting-websites",
+   "discuss": "https://news.ycombinator.com/item?id=51077295",
+   "points": 90,
+   "comments": 101,
+   "published": "2026-12-27T19:34:00Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Everything I know about arithmetic tensor geometry",
+   "url": "http://blog.sigfpe.com/2026/12/everything-i-know-about-arithmetic.html",
+   "discuss": "https://news.ycombinator.com/item?id=51045308",
+   "points": 80,
+   "comments": 23,
+   "published": "2026-12-25T02:05:02Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Jucheware: The Everyday Software of North Korean IT Workers [video]",
+   "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
+   "discuss": "https://news.ycombinator.com/item?id=51075346",
+   "points": 66,
+   "comments": 8,
+   "published": "2026-12-27T16:16:26Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Predictive store forwarding on Zen 3",
+   "url": "https://hexrat.cc/pages/blog/2026_12_23",
+   "discuss": "https://news.ycombinator.com/item?id=51024725",
+   "points": 46,
+   "comments": 10,
+   "published": "2026-12-23T15:53:17Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "US AI Compute to More Than Quintuple by 2028",
+   "url": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
+   "discuss": "https://news.ycombinator.com/item?id=51078365",
+   "points": 36,
+   "comments": 29,
+   "published": "2026-12-27T21:24:28Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Multimedia patents: MPEG-1, MPEG-2 and MPEG-4 Visual",
+   "url": "https://jbkempf.com/blog/2026/multimedia-patents-mpeg-1-2-4/",
+   "discuss": "https://news.ycombinator.com/item?id=51076992",
+   "points": 34,
+   "comments": 6,
+   "published": "2026-12-27T19:02:55Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Frequency Modulation Synthesis",
+   "url": "https://blog.spencersalazar.com/archive/frequency-modulation-synthesis/",
+   "discuss": "https://news.ycombinator.com/item?id=51042938",
+   "points": 23,
+   "comments": 0,
+   "published": "2026-12-24T21:23:17Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Everything Wrong With Anubis('s default configuration)",
+   "url": "https://hackerdude.tech/vault/Anubis/",
+   "discuss": "https://news.ycombinator.com/item?id=51078422",
+   "points": 18,
+   "comments": 1,
+   "published": "2026-12-27T21:31:43Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "My framework for AI-free game dev",
+   "url": "https://www.joelotter.com/posts/2026/12/ai-free-dev/",
+   "discuss": "https://news.ycombinator.com/item?id=51078967",
+   "points": 14,
+   "comments": 0,
+   "published": "2026-12-27T22:34:42Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Chinese Puzzle Ball",
+   "url": "https://en.wikipedia.org/wiki/Chinese_puzzle_ball",
+   "discuss": "https://news.ycombinator.com/item?id=51057916",
+   "points": 12,
+   "comments": 1,
+   "published": "2026-12-26T06:02:44Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "Anthropic engineer argues Claude should have conditional lethal authority",
+   "url": "https://x.com/nicodalporto/status/2137242152950452287?Dk=A8h1U4g3ClTyuvbKEsk&s=20",
+   "discuss": "https://news.ycombinator.com/item?id=51079241",
+   "points": 10,
+   "comments": 0,
+   "published": "2026-12-27T23:05:55Z",
+   "source": "Hacker News",
+   "category": "hn"
+  },
+  {
+   "title": "AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent",
+   "url": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/",
+   "published": "2026-12-14T16:30:02Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS helps agents do more with your data",
+   "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+   "published": "2026-12-02T16:31:02Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS builds for more ambitious agents",
+   "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+   "published": "2026-12-01T17:52:24Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS is making a higher standard of security possible",
+   "url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+   "published": "2026-12-01T16:32:44Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS builds new paths from idea to app for developers",
+   "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+   "published": "2026-12-01T03:30:48Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS Weekly Roundup: Local Zone in Bogotá, 30-minute Lambda timeout, and more (November 24, 2026)",
+   "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-local-zone-in-bogota-30-minute-lambda-timeout-and-more-november-24-2026/",
+   "published": "2026-11-24T15:39:59Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS Lambda now supports GPU instances for Event Functions on Lambda Managed Instances",
+   "url": "https://aws.amazon.com/blogs/aws/aws-lambda-now-supports-gpu-instances-for-event-functions-on-lambda-managed-instances/",
+   "published": "2026-11-18T19:39:07Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "Four Continents, Four New AWS Heroes: Closing Out 2026",
+   "url": "https://aws.amazon.com/blogs/aws/four-continents-four-new-aws-heroes-closing-out-2026/",
+   "published": "2026-11-17T17:06:43Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS Weekly Roundup: AWS Nitro Sandboxes, AWS Emulator, and more (November 16, 2026)",
+   "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-aws-nitro-sandboxes-aws-emulator-and-more-november-16-2026/",
+   "published": "2026-11-16T17:55:46Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "Test your applications against AWS locally with AWS Emulator",
+   "url": "https://aws.amazon.com/blogs/aws/test-your-applications-against-aws-locally-with-aws-emulator/",
+   "published": "2026-11-11T19:00:44Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "AWS Weekly Roundup: AgentCore Runtime V2, Amazon DynamoDB bulk put items, and more (November 9, 2026)",
+   "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-agentcore-runtime-v2-amazon-dynamodb-bulk-put-items-and-more-november-9-2026/",
+   "published": "2026-11-09T17:55:26Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "Amazon S3 Tables now offer managed migration of Apache Hive tables to Apache Iceberg",
+   "url": "https://aws.amazon.com/blogs/aws/amazon-s3-tables-now-offer-managed-migration-of-apache-hive-tables-to-apache-iceberg/",
+   "published": "2026-11-04T23:34:52Z",
+   "source": "AWS",
+   "category": "engineering"
+  },
+  {
+   "title": "Building a Real-Time Ads Entity Graph",
+   "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
+   "published": "2026-12-21T18:20:37Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Generative Recommendation at Netflix with Semantic IDs",
+   "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
+   "published": "2026-12-19T11:16:31Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Isolating, observing and controlling AI agents",
+   "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+   "published": "2026-12-15T18:05:53Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "How Netflix Sees Inside GenAI Requests",
+   "url": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
+   "published": "2026-12-15T18:05:43Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+   "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+   "published": "2026-12-11T17:01:03Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+   "url": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
+   "published": "2026-12-07T17:01:02Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
+   "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
+   "published": "2026-11-30T17:01:05Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Engineering AI Discover",
+   "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38?source=rss----2615bd06b42e---4",
+   "published": "2026-11-17T17:01:02Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Fact-Checking at Scale: Building a More Accurate and Efficient Synopsis Factuality System",
+   "url": "https://netflixtechblog.com/fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factuality-system-d7d85859d808?source=rss----2615bd06b42e---4",
+   "published": "2026-11-09T17:01:02Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Making Failure Diagnosis Reliable with Pensive AI",
+   "url": "https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015?source=rss----2615bd06b42e---4",
+   "published": "2026-10-26T17:04:57Z",
+   "source": "Netflix",
+   "category": "engineering"
+  },
+  {
+   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+   "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+   "published": "2026-12-23T20:11:04Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Introducing Autonomous WAF: The attack is in the pattern",
+   "url": "https://blog.cloudflare.com/autonomous-waf/",
+   "published": "2026-12-22T20:50:57Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "How we built UDP flood protection for Cloudflare Realtime",
+   "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+   "published": "2026-12-22T18:28:16Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "published": "2026-12-22T17:10:18Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Introducing global rate limiting",
+   "url": "https://blog.cloudflare.com/global-rate-limiting/",
+   "published": "2026-12-21T14:00:00Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Observing BGP during an RPKI outage",
+   "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+   "published": "2026-12-18T16:45:08Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "A year in milliseconds: 2026 Radar Year in Review",
+   "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+   "published": "2026-12-16T14:01:07Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+   "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+   "published": "2026-12-16T14:00:00Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+   "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+   "published": "2026-12-16T14:00:00Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+   "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+   "published": "2026-12-14T17:16:25Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Programmable Flow Protection is now generally available",
+   "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+   "published": "2026-12-14T14:00:00Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "published": "2026-12-11T15:59:41Z",
+   "source": "Cloudflare",
+   "category": "engineering"
+  },
+  {
+   "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+   "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "published": "2026-12-21T17:00:08Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "A Framework for Anonymizing Unstructured Data",
+   "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+   "published": "2026-12-17T00:30:37Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+   "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+   "published": "2026-12-14T17:00:41Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
+   "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+   "published": "2026-12-14T16:59:59Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
+   "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+   "published": "2026-12-10T18:00:32Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "Battery Life Engineering for AI Glasses",
+   "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
+   "published": "2026-12-09T18:45:05Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "Meta Is Contributing Velox to the Linux Foundation",
+   "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+   "published": "2026-12-07T17:06:43Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+   "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+   "published": "2026-12-07T17:00:57Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+   "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+   "published": "2026-12-04T18:56:54Z",
+   "source": "Meta",
+   "category": "engineering"
+  },
+  {
+   "title": "What if your data analytics agent can learn in between requests?",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+   "published": "2026-12-22T16:00:00Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "Highlights from Git 2.98",
+   "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "published": "2026-12-21T17:30:16Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "These are the Copilot skills GitHub employees use every day",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+   "published": "2026-12-21T16:00:00Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "Adding custom CodeQL queries to Code Scanning",
+   "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+   "published": "2026-12-18T16:00:00Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+   "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+   "published": "2026-12-17T23:34:10Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "How to use evals to make GitHub Copilot more effective",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+   "published": "2026-12-16T17:31:44Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+   "published": "2026-12-15T16:00:00Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "Update on the May 2026 GitHub security incident",
+   "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+   "published": "2026-12-10T22:01:44Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "GitHub availability report: November 2026",
+   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+   "published": "2026-12-10T01:36:41Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "Creative coding from algoraves to quantum computing",
+   "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+   "published": "2026-12-09T18:29:37Z",
+   "source": "GitHub",
+   "category": "engineering"
+  },
+  {
+   "title": "Store and protect payment credentials with Stripe Vault",
+   "url": "https://stripe.com/blog/introducing-stripe-vault",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "The 10-year Stripe Atlas census: How AI is reshaping startups",
+   "url": "https://stripe.com/blog/atlas-10-year-census",
+   "published": "2026-12-17T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027",
+   "url": "https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027",
+   "published": "2026-12-15T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Expanding Stripe Radar to protect AI companies from token abuse",
+   "url": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse",
+   "published": "2026-12-14T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Launch and grow your business faster with Stripe in Claude Duet",
+   "url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
+   "published": "2026-12-10T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Inside the 100 fastest-growing AI companies on Stripe: Insights from our data",
+   "url": "https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data",
+   "published": "2026-12-10T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026",
+   "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+   "published": "2026-12-08T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Securing internet commerce with post-quantum cryptography (PQC)",
+   "url": "https://stripe.com/blog/pqc",
+   "published": "2026-12-03T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Launch global cards faster with Stripe’s managed stablecoin card program",
+   "url": "https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program",
+   "published": "2026-12-02T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "Custom software, specialized workflows, and other new growth paths from SaaS Platform Summit",
+   "url": "https://stripe.com/blog/custom-software-specialized-workflows-and-other-new-growth-paths-from-saas-platform-summit",
+   "published": "2026-11-23T00:00:00Z",
+   "source": "Stripe",
+   "category": "engineering"
+  },
+  {
+   "title": "The latest Yoto Mini is my kid’s favorite (and only) gadget",
+   "url": "https://www.theverge.com/tech/1059074/yoto-mini-4th-gen-kids-music-player-hands-on",
+   "published": "2026-12-27T14:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "How China’s EVs became an existential threat to the US",
+   "url": "https://www.theverge.com/policy/1060125/michael-dunne-car-wars-china-ev-tsunami-detroit",
+   "published": "2026-12-27T12:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "One company says Congress just gave it a green light for deep-sea mining",
+   "url": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
+   "published": "2026-12-26T13:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "Europe finally builds world-class EVs — but will Americans pay the price?",
+   "url": "https://www.theverge.com/transportation/1061145/europe-evs-bmw-ix3-mercedes-glc-us-tariffs",
+   "published": "2026-12-26T12:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
+   "url": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
+   "published": "2026-12-25T13:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "Jensen Huang and the dark side of the founder myth",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+   "published": "2026-12-25T12:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "Volkswagen is the canary in China’s automotive coal mine",
+   "url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+   "published": "2026-12-25T12:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+   "published": "2026-12-24T18:00:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
+   "url": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
+   "published": "2026-12-24T15:30:00Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+   "published": "2026-12-24T13:08:03Z",
+   "source": "The Verge",
+   "category": "press"
+  },
+  {
+   "title": "PBS station learned “important lessons” after losing access to 50TB of data",
+   "url": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
+   "published": "2026-12-18T22:55:08Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
+   "url": "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
+   "published": "2026-12-18T17:23:52Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
+   "url": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
+   "published": "2026-12-14T21:38:06Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "VMware now requires “entitlement-verified logins” to access support articles",
+   "url": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/",
+   "published": "2026-12-11T21:21:37Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+   "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+   "published": "2026-12-10T21:02:53Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+   "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
+   "published": "2026-12-09T19:24:38Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+   "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+   "published": "2026-12-08T19:44:47Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "NSA advises immediate transition to quantum-safe crypto. What you should know.",
+   "url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
+   "published": "2026-12-03T19:28:02Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
+   "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+   "published": "2026-12-01T19:17:08Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "VMware migration reduces Romanoff Renovations' IT costs by 40 percent",
+   "url": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
+   "published": "2026-11-30T23:29:26Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Amazon takes another shot at productivity software, this time with AI agents",
+   "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+   "published": "2026-11-30T20:13:36Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Backblaze explains why it's sharing customer information with advertisers",
+   "url": "https://arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers/",
+   "published": "2026-11-25T18:38:29Z",
+   "source": "Ars Technica",
+   "category": "press"
+  },
+  {
+   "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+   "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+   "published": "2026-12-27T22:15:00Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "Tired of doomscrolling? Try these apps instead",
+   "url": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/",
+   "published": "2026-12-27T22:00:00Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "Elizabeth Holmes has a new legal team",
+   "url": "https://techcrunch.com/2026/12/27/elizabeth-holmes-has-a-new-legal-team/",
+   "published": "2026-12-27T20:46:37Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+   "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+   "published": "2026-12-27T19:32:22Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "Vodafone says cyberattack affected ‘limited information about some customers’",
+   "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/",
+   "published": "2026-12-27T17:18:49Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "Asia-Pacific ends 2026 on high cyber alert",
+   "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+   "published": "2026-12-27T17:00:00Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "The 21 top consumer, edtech, and social impact startups from Disrupt Startup Battlefield",
+   "url": "https://techcrunch.com/2026/12/27/the-21-top-consumer-edtech-and-social-impact-startups-from-disrupt-startup-battlefield/",
+   "published": "2026-12-27T16:00:00Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "The 38 top biotech, pharma, health, and wellness startups from Disrupt Startup Battlefield",
+   "url": "https://techcrunch.com/2026/12/27/the-38-top-biotech-pharma-health-and-wellness-startups-from-disrupt-startup-battlefield/",
+   "published": "2026-12-27T15:00:00Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+   "published": "2026-12-26T21:30:32Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "It’s a tough time for influencers",
+   "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers/",
+   "published": "2026-12-26T20:56:38Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+   "published": "2026-12-26T18:25:12Z",
+   "source": "TechCrunch",
+   "category": "press"
+  },
+  {
+   "title": "The 17 top automotive, transportation, space, and defense tech startups from Disrupt Startup Battlefield",
+   "url": "https://techcrunch.com/2026/12/26/the-17-top-automotive-transportation-space-and-defense-tech-startups-from-disrupt-startup-battlefield/",
+   "published": "2026-12-26T16:00:00Z",
+   "source": "TechCrunch",
+   "category": "press"
+  }
+ ]
+}
