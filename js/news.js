@@ -31,7 +31,7 @@
     const meta = el('div', 'news-meta mono');
     meta.append(el('span', 'news-src cat-' + it.category, it.source));
     if (it.published) meta.append(el('span', null, ago(it.published)));
-    if (it.category === 'hn') meta.append(el('span', null, `▲ ${it.points} · ${it.comments} comments`));
+    if (it.category === 'hn') meta.append(el('span', null, `▲ ${it.points} · ${it.comments} comment${it.comments === 1 ? "" : "s"}`));
     const a = el('a', 'news-title', it.title);
     a.href = safe(it.url) || '#';
     a.target = '_blank'; a.rel = 'noopener';
