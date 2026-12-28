@@ -1,4 +1,5 @@
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 
@@ -72,6 +73,7 @@
 
   /* type */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif; /* headings */
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
@@ -159,7 +161,10 @@ body {
 }
 main { flex: 1; }
 img, video, svg { display: block; max-width: 100%; }
-h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+h1, h2, h3 {
+  margin: 0; line-height: 1.1; letter-spacing: -0.01em; font-weight: 650;
+  font-family: var(--font-display); font-optical-sizing: auto;
+}
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
