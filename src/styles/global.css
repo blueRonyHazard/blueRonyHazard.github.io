@@ -3,31 +3,68 @@
 @import '@fontsource/jetbrains-mono/500.css';
 
 /* ---------------------------------------------------------------- tokens */
+/*
+ * Two palettes, chosen per visitor by the date in their own browser
+ * (see the inline script in src/layouts/Base.astro):
+ *   default  -> blue palette (Blue Bell, Baltic Blue, Deep Space Blue, Yale Blue)
+ *   festive  -> 1 Nov to 1 Jan (Ink Black, Deep Ocean, Jungle Teal, Peach Glow, Racing Red)
+ * Preview either with ?season=festive or ?season=default on any page.
+ *
+ * --accent       large text, buttons, icons, focus rings
+ * --accent-text  small text such as links (tinted to pass WCAG AA 4.5:1)
+ * --accent-2     decorative markers only (active nav, open folder, brand mark)
+ */
 :root {
   color-scheme: dark;
 
+  /* palette: blue (default) */
+  --blue-bell: #3e92cc;
+  --baltic-blue: #2a628f;
+  --deep-space-blue: #13293d;
+  --deep-space-blue-2: #16324f;
+  --yale-blue: #18435a;
+
+  /* palette: festive */
+  --ink-black: #071e22;
+  --deep-ocean: #1d7874;
+  --jungle-teal: #679289;
+  --peach-glow: #f4c095;
+  --racing-red: #ee2e31;
+
   /* surfaces, darkest to lightest */
-  --bg-0: #08090b;
-  --bg-1: #0e1013;
-  --bg-2: #15181d;
-  --bg-3: #1c2027;
+  --bg-0: var(--deep-space-blue);
+  --bg-1: var(--deep-space-blue-2);
+  --bg-2: var(--yale-blue);
+  --bg-3: #1f4f6f; /* Yale Blue 60% + Baltic Blue 40% */
 
   /* 1px lines */
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --line-hover: rgba(255, 255, 255, 0.24);
 
   /* text */
   --text-1: #eceef2;
-  --text-2: #a4abb8;
-  --text-3: #6b7280;
+  --text-2: #b4c6d6;
+  --text-3: #8aa4b9;
 
-  /* accent: electric blue */
-  --accent: #60a5fa;
-  --accent-strong: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.12);
-  --accent-line: rgba(96, 165, 250, 0.35);
+  /* accent */
+  --accent: var(--blue-bell);
+  --accent-text: #78b3db;   /* Blue Bell + 30% white */
+  --accent-strong: #a8cee8; /* hover */
+  --accent-soft: rgba(62, 146, 204, 0.16);
+  --accent-line: rgba(62, 146, 204, 0.45);
+  --accent-2: var(--blue-bell);
+  --on-accent: #071420;
+
+  /* chrome */
+  --glow: radial-gradient(60rem 30rem at 85% -10%, rgba(62, 146, 204, 0.14), transparent 60%);
+  --header-bg: rgba(19, 41, 61, 0.82);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --hover-row: rgba(255, 255, 255, 0.03);
 
   --ok: #4ade80;
+  --err: #f87171;
+  --hn: #fb923c;
 
   /* type */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -55,6 +92,36 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* festive: 1 November to 1 January */
+:root[data-season='festive'] {
+  --bg-0: var(--ink-black);
+  --bg-1: #0a2c2e; /* Ink Black + 15% Deep Ocean */
+  --bg-2: #0d3739; /* + 28% */
+  --bg-3: #104444; /* + 42% */
+
+  --line: rgba(103, 146, 137, 0.2);   /* Jungle Teal */
+  --line-strong: rgba(103, 146, 137, 0.38);
+  --line-hover: rgba(103, 146, 137, 0.6);
+
+  --text-1: #f3ece4;
+  --text-2: #bccfc9;
+  --text-3: #8fb0a8;
+
+  --accent: var(--peach-glow);
+  --accent-text: var(--peach-glow);
+  --accent-strong: #f8d9bf;
+  --accent-soft: rgba(244, 192, 149, 0.12);
+  --accent-line: rgba(244, 192, 149, 0.42);
+  --accent-2: var(--racing-red);
+  --on-accent: var(--ink-black);
+
+  --glow:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(29, 120, 116, 0.32), transparent 60%),
+    radial-gradient(30rem 18rem at 5% 0%, rgba(238, 46, 49, 0.08), transparent 70%);
+  --header-bg: rgba(7, 30, 34, 0.84);
+  --hover-row: rgba(103, 146, 137, 0.06);
+}
+
 /* ------------------------------------------------------------------ base */
 *, *::before, *::after { box-sizing: border-box; }
 /* component display rules must never beat the hidden attribute */
@@ -69,9 +136,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(96, 165, 250, 0.07), transparent 60%),
-    var(--bg-0);
+  background: var(--glow), var(--bg-0);
+  background-attachment: fixed;
   color: var(--text-1);
   font-family: var(--font-sans);
   font-size: var(--fs-base);
@@ -103,7 +169,7 @@ button { font: inherit; color: inherit; }
 .skip-link {
   position: absolute; left: var(--s-4); top: -3rem; z-index: 100;
   padding: var(--s-2) var(--s-4); border-radius: var(--radius-sm);
-  background: var(--accent); color: var(--bg-0); font-weight: 600;
+  background: var(--accent); color: var(--on-accent); font-weight: 600;
   transition: top 0.15s var(--ease);
 }
 .skip-link:focus-visible { top: var(--s-4); }
@@ -141,7 +207,7 @@ button { font: inherit; color: inherit; }
 
 .arrow-link {
   display: inline-flex; align-items: center; gap: 0.35em;
-  font-size: var(--fs-sm); font-weight: 500; color: var(--accent);
+  font-size: var(--fs-sm); font-weight: 500; color: var(--accent-text);
   white-space: nowrap;
 }
 .arrow-link .arrow { transition: transform 0.2s var(--ease); }
@@ -165,9 +231,9 @@ button { font: inherit; color: inherit; }
   background: var(--bg-2); color: var(--text-1); cursor: pointer;
   transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
-.btn:hover { background: var(--bg-3); border-color: rgba(255, 255, 255, 0.2); }
+.btn:hover { background: var(--bg-3); border-color: var(--line-hover); }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #05101f; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 .btn svg { width: 1rem; height: 1rem; }
 
@@ -190,7 +256,7 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: var(--s-2);
   padding: var(--s-2) var(--s-4); border-radius: 999px;
   background: var(--bg-3); border: 1px solid var(--line-strong);
-  font-size: var(--fs-sm); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-size: var(--fs-sm); box-shadow: var(--shadow);
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }

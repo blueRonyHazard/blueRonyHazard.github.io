@@ -141,7 +141,7 @@ const { root, tree } = Astro.props;
   .node[aria-current='location'] { color: var(--text-1); background: var(--accent-soft); }
   .node[aria-current='location'] .ico { color: var(--accent); }
   .folder.open > .dir { color: var(--text-1); }
-  .folder.open > .dir .chev { transform: rotate(90deg); color: var(--accent); }
+  .folder.open > .dir .chev { transform: rotate(90deg); color: var(--accent-2); }
 
   /* expand/collapse: animate grid rows from 0fr to 1fr */
   .children { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease); }
@@ -152,7 +152,7 @@ const { root, tree } = Astro.props;
   .child::before {
     content: ''; position: absolute; left: 1.05rem; top: 0; bottom: 0; width: 1px; background: var(--line-strong);
   }
-  .child[aria-current='location']::before { background: var(--accent); }
+  .child[aria-current='location']::before { background: var(--accent-2); }
 
   .pathbar { display: none; }
 
@@ -162,11 +162,11 @@ const { root, tree } = Astro.props;
       display: flex; align-items: center; gap: 0.4rem; position: sticky; top: 3.75rem; z-index: 10;
       margin-inline: -1.25rem; padding: 0.55rem 1.25rem;
       font-size: var(--fs-xs); color: var(--text-3);
-      background: rgba(8, 9, 11, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: var(--header-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden;
     }
     .pathbar .seg { color: var(--text-2); }
-    .pathbar .cur { color: var(--accent); }
+    .pathbar .cur { color: var(--accent-text); }
     .pathbar .slash { color: var(--line-strong); }
   }
 </style>

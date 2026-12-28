@@ -36,7 +36,7 @@ const { items, showHost = false } = Astro.props;
     align-items: baseline; padding: var(--s-4) var(--s-2);
     transition: background 0.15s;
   }
-  .news-row:hover { background: rgba(255, 255, 255, 0.02); }
+  .news-row:hover { background: var(--hover-row); }
   .news-date { font-size: var(--fs-xs); color: var(--text-3); white-space: nowrap; }
   .news-title { font-weight: 500; line-height: 1.45; transition: color 0.15s; }
   .news-title:hover { color: var(--accent-strong); }
@@ -47,8 +47,8 @@ const { items, showHost = false } = Astro.props;
     font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--text-3); white-space: nowrap; text-align: right;
   }
-  .news-source[data-cat='hn'] { color: #fb923c; }
-  .news-source[data-cat='engineering'] { color: var(--accent); }
+  .news-source[data-cat='hn'] { color: var(--hn); }
+  .news-source[data-cat='engineering'] { color: var(--accent-text); }
   @media (max-width: 40rem) {
     .news-row {
       grid-template-columns: auto minmax(0, 1fr);

@@ -30,7 +30,26 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#08090b" />
+    <meta name="theme-color" content="#13293d" />
+    <script is:inline>
+      // Seasonal palette, decided in the visitor's own browser before first paint
+      // so there is no flash: festive from 1 November to 1 January, blue otherwise.
+      // ?season=festive or ?season=default forces one, for previewing.
+      (function () {
+        try {
+          var d = new Date(), m = d.getMonth(), day = d.getDate();
+          var festive = m === 10 || m === 11 || (m === 0 && day === 1);
+          var q = new URLSearchParams(location.search).get('season');
+          if (q === 'festive') festive = true;
+          if (q === 'default') festive = false;
+          if (festive) {
+            document.documentElement.setAttribute('data-season', 'festive');
+            var t = document.querySelector('meta[name="theme-color"]');
+            if (t) t.setAttribute('content', '#071e22');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="author" content={profile.name} />
 
     <meta property="og:type" content="website" />
@@ -128,7 +147,7 @@ const year = new Date().getFullYear();
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(8, 9, 11, 0.78);
+    background: var(--header-bg);
     backdrop-filter: saturate(140%) blur(12px);
     -webkit-backdrop-filter: saturate(140%) blur(12px);
     border-bottom: 1px solid var(--line);
@@ -138,7 +157,7 @@ const year = new Date().getFullYear();
   .brand-mark {
     display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
     border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
-    background: var(--bg-2); font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
+    background: var(--bg-2); font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-2);
   }
   .nav-list { display: flex; gap: var(--s-1); }
   .nav-list a {
@@ -146,7 +165,7 @@ const year = new Date().getFullYear();
     font-size: var(--fs-sm); color: var(--text-2); transition: color 0.15s, background 0.15s;
   }
   .nav-list a:hover { color: var(--text-1); background: var(--bg-2); }
-  .nav-list a[aria-current='page'] { color: var(--text-1); background: var(--bg-2); box-shadow: inset 0 -1px 0 var(--accent); }
+  .nav-list a[aria-current='page'] { color: var(--text-1); background: var(--bg-2); box-shadow: inset 0 -2px 0 var(--accent-2); }
   main:focus { outline: none; }
 
   .site-footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top: var(--s-7); }
