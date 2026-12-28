@@ -16,7 +16,7 @@ export type NewsItem = {
   topic: Topic;
 };
 
-// Topics shown as tags and filters on Blog Search. Edit the keyword lists to
+// Topics shown as tags and filters on the News page. Edit the keyword lists to
 // tune them. First match wins in this order: AWS, AI, Business, then Tech.
 export const TOPIC_LABEL: Record<Topic, string> = { ai: 'AI', tech: 'Tech', aws: 'AWS', business: 'Business' };
 export const TOPIC_ORDER: Topic[] = ['ai', 'tech', 'aws', 'business'];

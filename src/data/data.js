@@ -198,5 +198,5 @@ export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'Blog Search', href: '/blog-search/' },
+  { label: 'News', href: '/news/' },
 ];
