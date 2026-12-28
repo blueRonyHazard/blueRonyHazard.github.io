@@ -186,6 +186,8 @@ export const skills = [
   { group: 'Practice', items: ['System design', 'Test automation', 'Integration testing', 'CI/CD', 'Git'] },
 ];
 
+// Not shown on the site at the moment (removed from About and the terminal).
+// Kept here so it's easy to bring back.
 export const achievements = [
   'Winner, Samsung Bixby Hackathon at IIT Dhanbad (2018)',
   'All India Rank 4159, JEE Advanced; 908, KVPY; Rank 43, WBJEE (2015)',

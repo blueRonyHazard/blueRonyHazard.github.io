@@ -5,7 +5,7 @@ import Skills from '../components/Skills.astro';
 import Terminal from '../components/Terminal.astro';
 import Explorer from '../components/Explorer.astro';
 import type { ExplorerNode } from '../lib/explorer';
-import { profile, achievements, experience, skills } from '../data/data.js';
+import { profile, experience, skills } from '../data/data.js';
 import { slugify } from '../lib/slug';
 
 // The explorer is built from the same data as the page, so it can't drift.
@@ -19,7 +19,6 @@ const tree: ExplorerNode[] = [
     kind: 'folder', name: 'skills', target: 'skills',
     children: skills.map((s) => ({ name: `${slugify(s.group)}.txt`, target: `skill-${slugify(s.group)}`, hint: s.group })),
   },
-  { kind: 'file', name: 'achievements.md', target: 'achievements' },
   { kind: 'file', name: 'terminal.sh', target: 'terminal' },
 ];
 ---
@@ -48,13 +47,6 @@ const tree: ExplorerNode[] = [
         <Skills />
       </section>
 
-      <section class="section" id="achievements" aria-labelledby="ach-title">
-        <div class="section-head"><h2 id="ach-title">Achievements</h2></div>
-        <ul class="rows achievements">
-          {achievements.map((a) => <li>{a}</li>)}
-        </ul>
-      </section>
-
       <div class="section" id="terminal">
         <p class="eyebrow term-eyebrow">For the curious: the same info, in a terminal</p>
         <Terminal />
@@ -71,7 +63,6 @@ const tree: ExplorerNode[] = [
   .content { min-width: 0; }
   .content .page-head { padding-top: 0; }
   .content .section { padding-block: var(--s-6); }
-  .achievements li { padding: var(--s-4) var(--s-2); color: var(--text-2); }
   .term-eyebrow { margin-bottom: var(--s-4); }
 
   @media (max-width: 56rem) {

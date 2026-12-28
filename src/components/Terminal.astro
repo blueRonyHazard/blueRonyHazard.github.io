@@ -1,11 +1,10 @@
 ---
-import { profile, projects, experience, skills, achievements, links } from '../data/data.js';
+import { profile, projects, experience, skills, links } from '../data/data.js';
 // Everything the terminal can print comes from data.js, so it never drifts
 // from the rest of the site.
 const data = {
   profile,
   links,
-  achievements,
   skills,
   projects: projects.map((p) => ({ name: p.name, summary: p.summary, href: p.links[0]?.href ?? '' })),
   experience: experience.map((e) => ({ role: e.role, company: e.company, start: e.start, end: e.end, kind: e.kind })),
@@ -57,7 +56,6 @@ const data = {
         ['experience', 'where I have worked'],
         ['projects', 'things I have built'],
         ['skills', 'what I work with'],
-        ['achievements', 'a few highlights'],
         ['contact', 'how to reach me'],
         ['clear', 'clear the screen (Ctrl+L)'],
       ].map(([c, d]) => line(span('o-k', c.padEnd(14)), span('o-dim', d))),
@@ -70,7 +68,6 @@ const data = {
       line(span('o-dim', `${e.start} – ${e.end}`.padEnd(22)), e.kind === 'education' ? span('o-k', e.role) : `${e.role} · `, e.kind === 'education' ? '' : span('o-hi', e.company))),
     projects: () => D.projects.map((p: any) => line(span('o-k', p.name.padEnd(12)), p.href ? link(p.href, 'open ↗') : '')),
     skills: () => D.skills.map((s: any) => line(span('o-k', s.group.padEnd(11)), s.items.join(', '))),
-    achievements: () => D.achievements.map((a: string) => line(span('o-hi', '★ '), a)),
     contact: () => [
       line(span('o-k', 'email'.padEnd(10)), link(`mailto:${D.profile.email}`, D.profile.email)),
       ...D.links.map((l: any) => line(span('o-k', l.label.toLowerCase().padEnd(10)), link(l.href, l.href.replace('https://', '')))),
