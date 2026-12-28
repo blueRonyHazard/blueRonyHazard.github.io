@@ -1,0 +1,107 @@
+---
+// Gentle snowfall during the festive season only (see the season script in
+// Base.astro). Off by default for people who prefer reduced motion; the header
+// button turns it on or off and the choice is remembered.
+---
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<script>
+  const root = document.documentElement;
+  const canvas = document.getElementById('snow') as HTMLCanvasElement | null;
+  const btn = document.getElementById('snow-toggle') as HTMLButtonElement | null;
+
+  if (canvas && root.dataset.season === 'festive') {
+    const ctx = canvas.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stored = (() => { try { return localStorage.getItem('bh-snow'); } catch { return null; } })();
+    const forced = new URLSearchParams(location.search).get('snow');
+    let on = forced ? forced !== '0' : stored ? stored === 'on' : !reduce;
+
+    type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase: number; spin: number; rot: number; crystal: boolean; a: number };
+    let flakes: Flake[] = [];
+    let W = 0, H = 0, dpr = 1, raf = 0, last = 0;
+    const rgb = () => getComputedStyle(root).getPropertyValue('--snow').trim() || '255, 255, 255';
+    let colour = rgb();
+
+    const make = (y?: number): Flake => {
+      const crystal = Math.random() < 0.18;
+      const r = crystal ? 3 + Math.random() * 3.5 : 0.8 + Math.random() * 2.2;
+      return {
+        x: Math.random() * W, y: y ?? Math.random() * H, r,
+        vy: (crystal ? 18 : 12) + Math.random() * 28 + r * 3,  // px per second
+        sway: 10 + Math.random() * 22, phase: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.8, rot: Math.random() * Math.PI,
+        crystal, a: crystal ? 0.55 + Math.random() * 0.3 : 0.3 + Math.random() * 0.45,
+      };
+    };
+
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const target = Math.round(Math.min(90, (W * H) / 16000));
+      while (flakes.length < target) flakes.push(make());
+      flakes.length = target;
+    };
+
+    const crystal = (f: Flake) => {
+      ctx.save();
+      ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        const cx = Math.cos(ang) * f.r, cy = Math.sin(ang) * f.r;
+        ctx.moveTo(0, 0); ctx.lineTo(cx, cy);
+        // two small branches on each arm
+        const bx = cx * 0.55, by = cy * 0.55, b = f.r * 0.35;
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ang + 0.7) * b, by + Math.sin(ang + 0.7) * b);
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ang - 0.7) * b, by + Math.sin(ang - 0.7) * b);
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const frame = (t: number) => {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000);
+      last = t;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1; ctx.lineCap = 'round';
+      for (const f of flakes) {
+        f.phase += dt * 0.9;
+        f.y += f.vy * dt;
+        f.x += Math.sin(f.phase) * f.sway * dt;
+        f.rot += f.spin * dt;
+        if (f.y - f.r > H) Object.assign(f, make(-10));
+        if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+        ctx.globalAlpha = f.a;
+        if (f.crystal) { ctx.strokeStyle = `rgb(${colour})`; crystal(f); }
+        else { ctx.fillStyle = `rgb(${colour})`; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    };
+
+    const start = () => { if (raf) return; canvas.hidden = false; colour = rgb(); resize(); last = 0; raf = requestAnimationFrame(frame); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); canvas.hidden = true; };
+    const apply = () => {
+      if (btn) { btn.setAttribute('aria-pressed', String(on)); btn.title = on ? 'Turn snow off' : 'Turn snow on'; }
+      on && !document.hidden ? start() : stop();
+    };
+
+    addEventListener('resize', () => { if (raf) resize(); });
+    document.addEventListener('visibilitychange', apply);   // pause in background tabs
+    btn?.addEventListener('click', () => {
+      on = !on;
+      try { localStorage.setItem('bh-snow', on ? 'on' : 'off'); } catch {}
+      apply();
+    });
+    apply();
+  } else if (canvas) {
+    canvas.hidden = true;
+  }
+</script>
+
+<style>
+  .snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+</style>

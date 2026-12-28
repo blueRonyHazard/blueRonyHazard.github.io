@@ -7,7 +7,7 @@
  * Two palettes, chosen per visitor by the date in their own browser
  * (see the inline script in src/layouts/Base.astro):
  *   default  -> blue palette (Blue Bell, Baltic Blue, Deep Space Blue, Yale Blue)
- *   festive  -> 1 Nov to 1 Jan, light (Platinum, Deep Crimson, Brick Ember, Sea Green, Pine Teal)
+ *   festive  -> 1 Nov to 1 Jan, light (Floral White, Hunter Green, Flag Red, Wine Plum, Sage, Yellow Green)
  * Preview either with ?season=festive or ?season=default on any page.
  *
  * --accent       large text, buttons, icons, focus rings
@@ -25,11 +25,12 @@
   --yale-blue: #18435a;
 
   /* palette: festive (light) */
-  --platinum: #f3f4f6;
-  --deep-crimson: #8e0413;
-  --brick-ember: #cb0b0a;
-  --sea-green: #568d66;
-  --pine-teal: #004733;
+  --hunter-green: #386641;
+  --sage-green: #6a994e;
+  --yellow-green: #a7c957;
+  --floral-white: #fbf7ef;
+  --flag-red: #c9182c;
+  --wine-plum: #782832;
 
   /* surfaces, darkest to lightest */
   --bg-0: var(--deep-space-blue);
@@ -65,6 +66,7 @@
   --ok: #4ade80;
   --err: #f87171;
   --hn: #fb923c;
+  --snow: 255, 255, 255; /* snow colour as r,g,b */
 
   /* type */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -92,42 +94,46 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* festive: 1 November to 1 January. A light theme: the reds are only
-   readable on Platinum (Brick Ember 5.3:1, Deep Crimson 8.8:1), not on dark green. */
+/* festive: 1 November to 1 January. A light theme: the reds are only readable
+   on Floral White (Flag Red 5.4:1, Wine Plum 9.2:1); on Hunter Green they fail.
+   Sage and Yellow Green are too pale for text, so they're used for markers,
+   the background glow and the snow. */
 :root[data-season='festive'] {
   color-scheme: light;
 
-  --bg-0: var(--platinum);
-  --bg-1: #ffffff;
-  --bg-2: #e8eaed; /* Platinum, one step darker */
-  --bg-3: #dde1e5;
+  --bg-0: var(--floral-white);
+  --bg-1: #fffdf8;
+  --bg-2: #f0ebe0; /* Floral White, one step darker */
+  --bg-3: #e6dfd0;
 
-  --line: rgba(0, 71, 51, 0.12);       /* Pine Teal */
-  --line-strong: rgba(0, 71, 51, 0.22);
-  --line-hover: rgba(0, 71, 51, 0.36);
+  --line: rgba(56, 102, 65, 0.14);      /* Hunter Green */
+  --line-strong: rgba(56, 102, 65, 0.26);
+  --line-hover: rgba(56, 102, 65, 0.42);
 
-  --text-1: var(--pine-teal);
-  --text-2: #2e5a4b;
-  --text-3: #4a6a5d;
+  --text-1: #1f3324; /* Hunter Green, deepened for body text */
+  --text-2: #3f5a44;
+  --text-3: #5c6f5e;
 
-  --accent: var(--brick-ember);
-  --accent-text: var(--deep-crimson);
-  --accent-strong: #6a030e; /* hover */
-  --accent-soft: rgba(203, 11, 10, 0.08);
-  --accent-line: rgba(203, 11, 10, 0.35);
-  --accent-2: var(--sea-green);
+  --accent: var(--flag-red);
+  --accent-text: var(--wine-plum);
+  --accent-strong: #561c24; /* hover */
+  --accent-soft: rgba(201, 24, 44, 0.08);
+  --accent-line: rgba(201, 24, 44, 0.35);
+  --accent-2: var(--hunter-green);
   --on-accent: #ffffff;
 
   --glow:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(86, 141, 102, 0.16), transparent 60%),
-    radial-gradient(30rem 18rem at 5% 0%, rgba(203, 11, 10, 0.06), transparent 70%);
-  --header-bg: rgba(243, 244, 246, 0.86);
-  --shadow: 0 10px 30px rgba(0, 40, 30, 0.14);
-  --hover-row: rgba(0, 71, 51, 0.04);
+    radial-gradient(60rem 30rem at 85% -10%, rgba(167, 201, 87, 0.22), transparent 60%),
+    radial-gradient(30rem 18rem at 5% 0%, rgba(201, 24, 44, 0.06), transparent 70%);
+  --header-bg: rgba(251, 247, 239, 0.86);
+  --shadow: 0 10px 30px rgba(31, 51, 36, 0.14);
+  --hover-row: rgba(56, 102, 65, 0.05);
 
-  --ok: #15803d;
-  --err: #b91c1c;
-  --hn: #c2410c;
+  --ok: #386641;
+  --err: #c9182c;
+  --hn: #b4440c;
+
+  --snow: 106, 153, 78; /* Sage Green, as r,g,b for the snow canvas */
 }
 
 /* ------------------------------------------------------------------ base */
@@ -193,7 +199,8 @@ button { font: inherit; color: inherit; }
 .section-head h2 { font-size: var(--fs-lg); }
 .page-head { padding-block: var(--s-7) var(--s-6); }
 .page-head h1 { font-size: var(--fs-xl); margin-top: var(--s-3); }
-.page-head p:not(.eyebrow) { color: var(--text-2); font-size: var(--fs-md); max-width: 40rem; margin-top: var(--s-4); }
+/* :where() keeps this low-priority so .eyebrow and page-specific classes win */
+.page-head :where(p) { color: var(--text-2); font-size: var(--fs-md); max-width: 40rem; margin-top: var(--s-4); }
 
 /* ------------------------------------------------------------ primitives */
 .eyebrow {
