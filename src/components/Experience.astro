@@ -7,7 +7,7 @@ const showDrafts = import.meta.env.DEV;
   {experience.map((job) => {
     const bullets = job.highlights.filter((h) => h.text || showDrafts);
     return (
-      <li class:list={['job', { edu: job.kind === 'education' }]}>
+      <li class:list={['job', { edu: job.kind === 'education' }]} id={`exp-${job.slug}`} data-explore>
         <p class="when mono">
           <time>{job.start}</time> – <time>{job.end}</time>
         </p>

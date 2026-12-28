@@ -1,0 +1,172 @@
+---
+// A VS Code-style file tree that follows the page. The folder you're reading
+// opens and highlights the current file; folders you've scrolled past close.
+// On narrow screens it becomes a one-line sticky path bar instead.
+import type { ExplorerNode } from '../lib/explorer';
+interface Props { root: string; tree: ExplorerNode[] }
+const { root, tree } = Astro.props;
+---
+<nav class="explorer" aria-label="On this page" data-explorer>
+  <p class="explorer-title mono"><span aria-hidden="true">~/</span>{root}</p>
+  <ul class="tree mono">
+    {tree.map((node) =>
+      node.kind === 'file' ? (
+        <li>
+          <a class="node file" href={`#${node.target}`} data-target={node.target} data-label={node.name}>
+            <span class="ico" aria-hidden="true">#</span>{node.name}
+          </a>
+        </li>
+      ) : (
+        <li class="folder" data-folder={node.target}>
+          <a class="node dir" href={`#${node.target}`} data-target={node.target} data-label={node.name}>
+            <span class="chev" aria-hidden="true">▸</span>{node.name}/
+            <span class="count" aria-label={`${node.children.length} items`}>{node.children.length}</span>
+          </a>
+          <div class="children">
+            <ul>
+              {node.children.map((c) => (
+                <li>
+                  <a class="node file child" href={`#${c.target}`} data-target={c.target} data-parent={node.target} data-label={c.name} title={c.hint}>
+                    <span class="ico" aria-hidden="true">·</span>{c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      )
+    )}
+  </ul>
+</nav>
+
+<div class="pathbar mono" aria-hidden="true" data-pathbar>
+  <span class="seg root">{root}</span><span class="slash">/</span><span class="seg" data-path-folder></span><span class="slash" data-path-slash hidden>/</span><span class="seg cur" data-path-file></span>
+</div>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-explorer]');
+  if (nav) {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[data-target]'));
+    // Targets in document order, with the link that represents each one.
+    const items = links
+      .map((a) => ({ a, el: document.getElementById(a.dataset.target!) }))
+      .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x.el)
+      .sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const folders = Array.from(nav.querySelectorAll<HTMLElement>('[data-folder]'));
+    const pFolder = document.querySelector<HTMLElement>('[data-path-folder]');
+    const pFile = document.querySelector<HTMLElement>('[data-path-file]');
+    const pSlash = document.querySelector<HTMLElement>('[data-path-slash]');
+    const pathbar = document.querySelector<HTMLElement>('[data-pathbar]');
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const label = (a: HTMLAnchorElement) => a.dataset.label ?? '';
+
+    let current: HTMLAnchorElement | null = null;
+    const update = () => {
+      // Active = last target whose top has passed a line just below the sticky
+      // header (or the path bar on mobile). Measured, not guessed, so short rows
+      // like skills resolve to the right file.
+      const bar = pathbar && pathbar.offsetParent !== null ? pathbar : header;
+      const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
+      let active = items[0];
+      for (const it of items) if (it.el.getBoundingClientRect().top <= line) active = it;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) active = items[items.length - 1];
+      if (!active || active.a === current) return;
+      current = active.a;
+
+      links.forEach((l) => l.removeAttribute('aria-current'));
+      current.setAttribute('aria-current', 'location');
+      const openFolder = current.dataset.parent ?? (current.classList.contains('dir') ? current.dataset.target : null);
+      folders.forEach((f) => f.classList.toggle('open', f.dataset.folder === openFolder));
+
+      // Path bar (mobile): root / folder / file
+      if (pFolder && pFile && pSlash) {
+        const folderLink = openFolder ? nav.querySelector<HTMLAnchorElement>(`.dir[data-target="${openFolder}"]`) : null;
+        if (folderLink) {
+          pFolder.textContent = label(folderLink);
+          const isChild = !!current.dataset.parent;
+          pSlash.hidden = !isChild;
+          pFile.textContent = isChild ? label(current) : '';
+        } else {
+          pFolder.textContent = label(current);
+          pSlash.hidden = true;
+          pFile.textContent = '';
+        }
+      }
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+
+    // Move keyboard focus to the section a link points at, so Tab continues from there.
+    links.forEach((a) => a.addEventListener('click', () => {
+      const el = document.getElementById(a.dataset.target!);
+      if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+    }));
+  }
+</script>
+
+<style>
+  .explorer {
+    position: sticky; top: 5.25rem; align-self: start;
+    max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--bg-1);
+  }
+  .explorer-title {
+    font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3);
+    padding: var(--s-1) var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); margin-bottom: var(--s-2);
+  }
+  .tree { font-size: 0.8125rem; }
+  .node {
+    display: flex; align-items: center; gap: var(--s-2);
+    padding: 0.3rem var(--s-2); border-radius: var(--radius-sm);
+    color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: color 0.15s, background 0.15s;
+  }
+  .node:hover { color: var(--text-1); background: var(--bg-2); }
+  .ico { width: 0.9rem; text-align: center; color: var(--text-3); flex: none; }
+  .chev { width: 0.9rem; text-align: center; color: var(--text-3); flex: none; transition: transform 0.25s var(--ease); }
+  .count {
+    margin-left: auto; font-size: 0.6875rem; color: var(--text-3);
+    padding: 0 0.35rem; border: 1px solid var(--line); border-radius: 999px;
+  }
+  .node[aria-current='location'] { color: var(--text-1); background: var(--accent-soft); }
+  .node[aria-current='location'] .ico { color: var(--accent); }
+  .folder.open > .dir { color: var(--text-1); }
+  .folder.open > .dir .chev { transform: rotate(90deg); color: var(--accent); }
+
+  /* expand/collapse: animate grid rows from 0fr to 1fr */
+  .children { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease); }
+  .children > ul { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0.3s; }
+  .folder.open > .children { grid-template-rows: 1fr; }
+  .folder.open > .children > ul { visibility: visible; }
+  .child { padding-left: 1.85rem; position: relative; }
+  .child::before {
+    content: ''; position: absolute; left: 1.05rem; top: 0; bottom: 0; width: 1px; background: var(--line-strong);
+  }
+  .child[aria-current='location']::before { background: var(--accent); }
+
+  .pathbar { display: none; }
+
+  @media (max-width: 56rem) {
+    .explorer { display: none; }
+    .pathbar {
+      display: flex; align-items: center; gap: 0.4rem; position: sticky; top: 3.75rem; z-index: 10;
+      margin-inline: -1.25rem; padding: 0.55rem 1.25rem;
+      font-size: var(--fs-xs); color: var(--text-3);
+      background: rgba(8, 9, 11, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden;
+    }
+    .pathbar .seg { color: var(--text-2); }
+    .pathbar .cur { color: var(--accent); }
+    .pathbar .slash { color: var(--line-strong); }
+  }
+</style>

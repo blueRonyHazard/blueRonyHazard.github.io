@@ -3,43 +3,81 @@ import Base from '../layouts/Base.astro';
 import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
 import Terminal from '../components/Terminal.astro';
-import { profile, achievements } from '../data/data.js';
+import Explorer from '../components/Explorer.astro';
+import type { ExplorerNode } from '../lib/explorer';
+import { profile, achievements, experience, skills } from '../data/data.js';
+import { slugify } from '../lib/slug';
+
+// The explorer is built from the same data as the page, so it can't drift.
+const tree: ExplorerNode[] = [
+  { kind: 'file', name: 'readme.md', target: 'intro' },
+  {
+    kind: 'folder', name: 'experience', target: 'experience',
+    children: experience.map((e) => ({ name: `${e.slug}.md`, target: `exp-${e.slug}`, hint: `${e.role}, ${e.company}` })),
+  },
+  {
+    kind: 'folder', name: 'skills', target: 'skills',
+    children: skills.map((s) => ({ name: `${slugify(s.group)}.txt`, target: `skill-${slugify(s.group)}`, hint: s.group })),
+  },
+  { kind: 'file', name: 'achievements.md', target: 'achievements' },
+  { kind: 'file', name: 'terminal.sh', target: 'terminal' },
+];
 ---
 <Base title="About" description={`About ${profile.name}: experience at AWS, Microsoft and Samsung R&D, skills and education.`}>
-  <header class="page-head container">
-    <p class="eyebrow">About</p>
-    <h1>Building reliable systems for {profile.years} years.</h1>
-    <p>
-      I'm a software engineer at {profile.company} in London, on the {profile.team} team. Before that I
-      worked on hybrid networking for Microsoft Azure and on 4G modem software at Samsung R&amp;D. I care
-      most about system design, automation and operational excellence, and I enjoy mentoring other engineers.
-    </p>
-  </header>
+  <div class="container about">
+    <Explorer root="about" tree={tree} />
 
-  <section class="section container" aria-labelledby="exp-title">
-    <div class="section-head"><h2 id="exp-title">Experience</h2></div>
-    <Experience />
-  </section>
+    <div class="content">
+      <header class="page-head" id="intro">
+        <p class="eyebrow">About</p>
+        <h1>Building reliable systems for {profile.years} years.</h1>
+        <p>
+          I'm a software engineer at {profile.company} in London, on the {profile.team} team. Before that I
+          worked on hybrid networking for Microsoft Azure and on 4G modem software at Samsung R&amp;D. I care
+          most about system design, automation and operational excellence, and I enjoy mentoring other engineers.
+        </p>
+      </header>
 
-  <section class="section container" aria-labelledby="skills-title">
-    <div class="section-head"><h2 id="skills-title">Skills</h2></div>
-    <Skills />
-  </section>
+      <section class="section" id="experience" aria-labelledby="exp-title">
+        <div class="section-head"><h2 id="exp-title">Experience</h2></div>
+        <Experience />
+      </section>
 
-  <section class="section container" aria-labelledby="ach-title">
-    <div class="section-head"><h2 id="ach-title">Achievements</h2></div>
-    <ul class="rows achievements">
-      {achievements.map((a) => <li>{a}</li>)}
-    </ul>
-  </section>
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head"><h2 id="skills-title">Skills</h2></div>
+        <Skills />
+      </section>
 
-  <div class="section container">
-    <p class="eyebrow term-eyebrow">For the curious: the same info, in a terminal</p>
-    <Terminal />
+      <section class="section" id="achievements" aria-labelledby="ach-title">
+        <div class="section-head"><h2 id="ach-title">Achievements</h2></div>
+        <ul class="rows achievements">
+          {achievements.map((a) => <li>{a}</li>)}
+        </ul>
+      </section>
+
+      <div class="section" id="terminal">
+        <p class="eyebrow term-eyebrow">For the curious: the same info, in a terminal</p>
+        <Terminal />
+      </div>
+    </div>
   </div>
 </Base>
 
 <style>
+  .about {
+    display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: var(--s-6);
+    align-items: start; padding-top: var(--s-6);
+  }
+  .content { min-width: 0; }
+  .content .page-head { padding-top: 0; }
+  .content .section { padding-block: var(--s-6); }
   .achievements li { padding: var(--s-4) var(--s-2); color: var(--text-2); }
   .term-eyebrow { margin-bottom: var(--s-4); }
+
+  @media (max-width: 56rem) {
+    .about { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+    .content .page-head { padding-top: var(--s-6); }
+    /* extra room for the sticky path bar, on top of the global header offset */
+    .content :global([data-explore]), .content .section, .content .page-head { scroll-margin-top: 2.5rem; }
+  }
 </style>

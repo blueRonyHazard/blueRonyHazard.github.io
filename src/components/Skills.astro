@@ -1,9 +1,10 @@
 ---
 import { skills } from '../data/data.js';
+import { slugify } from '../lib/slug';
 ---
 <dl class="skills">
   {skills.map((row) => (
-    <div class="row">
+    <div class="row" id={`skill-${slugify(row.group)}`} data-explore>
       <dt class="eyebrow">{row.group}</dt>
       <dd><ul class="tags">{row.items.map((s) => <li class="tag">{s}</li>)}</ul></dd>
     </div>
