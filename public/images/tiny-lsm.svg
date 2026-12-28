@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<rect width="1200" height="750" fill="#0b0d10"/>
+<rect x="30" y="30" width="1140" height="690" rx="14" fill="#111418" stroke="#262b33"/>
+<line x1="30" y1="82" x2="1170" y2="82" stroke="#262b33"/>
+<circle cx="64" cy="56" r="7" fill="#262b33"/><circle cx="88" cy="56" r="7" fill="#262b33"/><circle cx="112" cy="56" r="7" fill="#262b33"/>
+<text x="600" y="62" fill="#6b7280" font-size="18" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace">tiny-lsm — zsh</text>
+<g font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="22">
+<text x="70" y="150"><tspan fill="#60a5fa">$ </tspan><tspan fill="#eceef2">cargo run -q -- ./data</tspan></text>
+<text x="70" y="184" fill="#8b93a1">tiny-lsm · data in ./data · type `help`</text>
+<text x="70" y="218"><tspan fill="#60a5fa">&gt; </tspan><tspan fill="#eceef2">put language rust</tspan></text>
+<text x="70" y="252" fill="#eceef2">ok</text>
+<text x="70" y="286"><tspan fill="#60a5fa">&gt; </tspan><tspan fill="#eceef2">put team aurora</tspan></text>
+<text x="70" y="320" fill="#eceef2">ok</text>
+<text x="70" y="354"><tspan fill="#60a5fa">&gt; </tspan><tspan fill="#eceef2">quit</tspan></text>
+<text x="70" y="388" fill="#4ade80"># process exits; the write-ahead log is on disk</text>
+<text x="70" y="422"><tspan fill="#60a5fa">$ </tspan><tspan fill="#eceef2">cargo run -q -- ./data</tspan></text>
+<text x="70" y="456" fill="#8b93a1">tiny-lsm · data in ./data · type `help`</text>
+<text x="70" y="490"><tspan fill="#60a5fa">&gt; </tspan><tspan fill="#eceef2">scan</tspan></text>
+<text x="70" y="524" fill="#eceef2">language = rust</text>
+<text x="70" y="558" fill="#eceef2">team = aurora</text>
+<text x="70" y="592" fill="#8b93a1">(2 keys)</text>
+<text x="70" y="626"><tspan fill="#60a5fa">&gt; </tspan><tspan fill="#eceef2">stats</tspan></text>
+<text x="70" y="660" fill="#8b93a1">memtable: 2 entries, ~22 bytes · dropped on recovery: 0 bytes</text>
+</g></svg>

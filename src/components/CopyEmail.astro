@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/data.js';
+interface Props { variant?: 'primary' | 'plain' }
+const { variant = 'primary' } = Astro.props;
+---
+<button
+  type="button"
+  class:list={['btn', 'copy-email', { 'btn-primary': variant === 'primary' }]}
+  data-email={profile.email}
+  aria-label={`Copy email address ${profile.email}`}
+>
+  <Icon name="copy" />
+  <span class="mono">{profile.email}</span>
+</button>
+
+<script>
+  // Copies the address and shows the shared toast. Falls back to a hidden
+  // textarea where the async Clipboard API is unavailable (older Safari, http).
+  const toast = document.getElementById('toast');
+  const text = document.getElementById('toast-text');
+  let timer: number | undefined;
+
+  const show = (msg: string) => {
+    if (!toast || !text) return;
+    text.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+  };
+
+  const fallbackCopy = (value: string) => {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-email').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email ?? '';
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(email);
+      }
+      show(ok ? 'Email copied to clipboard' : `Copy failed. My email is ${email}`);
+    });
+  });
+</script>

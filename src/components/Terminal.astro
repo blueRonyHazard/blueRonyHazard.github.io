@@ -1,0 +1,134 @@
+---
+import { profile, projects, experience, skills, achievements, links } from '../data/data.js';
+// Everything the terminal can print comes from data.js, so it never drifts
+// from the rest of the site.
+const data = {
+  profile,
+  links,
+  achievements,
+  skills,
+  projects: projects.map((p) => ({ name: p.name, summary: p.summary, href: p.links[0]?.href ?? '' })),
+  experience: experience.map((e) => ({ role: e.role, company: e.company, start: e.start, end: e.end, kind: e.kind })),
+};
+---
+<section class="term" aria-labelledby="term-title">
+  <div class="term-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h2 id="term-title" class="mono">pritam@london: ~</h2>
+  </div>
+  <div class="term-body mono" id="term-body">
+    <div id="term-out" role="log" aria-live="polite" aria-label="Terminal output">
+      <p class="o-dim">Type <span class="o-k">help</span> to see commands. Tab completes, ↑/↓ for history.</p>
+    </div>
+    <form id="term-form" class="term-line" autocomplete="off">
+      <label for="term-in" class="prompt">~ $</label>
+      <input id="term-in" spellcheck="false" autocapitalize="off" aria-describedby="term-title" />
+    </form>
+  </div>
+  <script type="application/json" id="term-data" set:html={JSON.stringify(data)} />
+</section>
+
+<script>
+  const out = document.getElementById('term-out')!;
+  const input = document.getElementById('term-in') as HTMLInputElement;
+  const body = document.getElementById('term-body')!;
+  const form = document.getElementById('term-form')!;
+  const D = JSON.parse(document.getElementById('term-data')!.textContent || '{}');
+
+  // Build output with DOM nodes, never innerHTML, so data can't inject markup.
+  type Part = string | Node;
+  const span = (cls: string, text: string) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
+  const link = (href: string, text: string) => {
+    const a = document.createElement('a'); a.href = href; a.textContent = text;
+    if (!href.startsWith('mailto:') && !href.startsWith('/')) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  const line = (...parts: Part[]) => { const p = document.createElement('p'); p.append(...parts); return p; };
+  const print = (...lines: HTMLElement[]) => {
+    const block = document.createElement('div'); block.className = 'o-block'; block.append(...lines);
+    out.append(block); body.scrollTop = body.scrollHeight;
+  };
+
+  const cmds: Record<string, (args: string[]) => HTMLElement[] | null> = {
+    help: () => [
+      line(span('o-dim', 'commands')),
+      ...[
+        ['whoami', 'who I am'],
+        ['experience', 'where I have worked'],
+        ['projects', 'things I have built'],
+        ['skills', 'what I work with'],
+        ['achievements', 'a few highlights'],
+        ['contact', 'how to reach me'],
+        ['clear', 'clear the screen (Ctrl+L)'],
+      ].map(([c, d]) => line(span('o-k', c.padEnd(14)), span('o-dim', d))),
+    ],
+    whoami: () => [
+      line(span('o-hi', D.profile.name), ` · ${D.profile.role} at ${D.profile.company}`),
+      line(span('o-dim', `${D.profile.team} · ${D.profile.location} · ${D.profile.years} years`)),
+    ],
+    experience: () => D.experience.map((e: any) =>
+      line(span('o-dim', `${e.start} – ${e.end}`.padEnd(22)), e.kind === 'education' ? span('o-k', e.role) : `${e.role} · `, e.kind === 'education' ? '' : span('o-hi', e.company))),
+    projects: () => D.projects.map((p: any) => line(span('o-k', p.name.padEnd(12)), p.href ? link(p.href, 'open ↗') : '')),
+    skills: () => D.skills.map((s: any) => line(span('o-k', s.group.padEnd(11)), s.items.join(', '))),
+    achievements: () => D.achievements.map((a: string) => line(span('o-hi', '★ '), a)),
+    contact: () => [
+      line(span('o-k', 'email'.padEnd(10)), link(`mailto:${D.profile.email}`, D.profile.email)),
+      ...D.links.map((l: any) => line(span('o-k', l.label.toLowerCase().padEnd(10)), link(l.href, l.href.replace('https://', '')))),
+    ],
+    clear: () => { out.replaceChildren(); return null; },
+    ls: () => cmds.projects([]),
+    pwd: () => [line('/home/pritam')],
+    date: () => [line(new Date().toString())],
+    echo: (args) => [line(args.join(' '))],
+    sudo: () => [line(span('o-err', 'nice try.'), ' this incident will be reported.')],
+    exit: () => [line('there is no exit. try ', span('o-k', 'help'))],
+  };
+
+  const history: string[] = [];
+  let hIdx = 0;
+  const run = (raw: string) => {
+    const cmd = raw.trim();
+    print(line(span('prompt', '~ $ '), cmd));
+    if (!cmd) return;
+    history.push(cmd); hIdx = history.length;
+    const [name, ...args] = cmd.split(/\s+/);
+    const fn = cmds[name.toLowerCase()];
+    if (!fn) return print(line(span('o-err', 'command not found: '), name, '. try ', span('o-k', 'help')));
+    const res = fn(args);
+    if (res) print(...res);
+  };
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); input.value = ''; });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && history.length) { hIdx = Math.max(0, hIdx - 1); input.value = history[hIdx]; e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] ?? ''; e.preventDefault(); }
+    else if (e.key === 'Tab' && input.value) {
+      const m = Object.keys(cmds).filter((c) => c.startsWith(input.value.toLowerCase()));
+      if (m.length) e.preventDefault();
+      if (m.length === 1) input.value = m[0];
+      else if (m.length > 1) print(line(span('o-dim', m.join('  '))));
+    } else if (e.key.toLowerCase() === 'l' && e.ctrlKey) { e.preventDefault(); out.replaceChildren(); }
+  });
+  body.addEventListener('click', () => { if (!getSelection()?.toString()) input.focus({ preventScroll: true }); });
+</script>
+
+<style>
+  .term:focus-within { border-color: var(--accent-line); }
+  .term { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-1); overflow: hidden; }
+  .term-bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+  .term-bar h2 { font-size: var(--fs-xs); font-weight: 400; color: var(--text-3); letter-spacing: 0; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-3); border: 1px solid var(--line-strong); }
+  .term-body { height: 17rem; overflow-y: auto; padding: var(--s-4); font-size: 0.8125rem; line-height: 1.7; cursor: text; }
+  .term-body :global(p) { white-space: pre-wrap; word-break: break-word; }
+  .term-body :global(.o-block) { margin-bottom: var(--s-3); }
+  .term-body :global(.o-k) { color: var(--accent); }
+  .term-body :global(.o-hi) { color: var(--text-1); }
+  .term-body :global(.o-dim) { color: var(--text-3); }
+  .term-body :global(.o-err) { color: #f87171; }
+  .term-body :global(a) { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+  .term-body :global(.prompt), .prompt { color: var(--text-3); }
+  .term-line { display: flex; gap: var(--s-2); align-items: center; }
+  #term-in { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text-1); font: inherit; caret-color: var(--accent); }
+  .term-line:focus-within .prompt { color: var(--accent); }
+</style>

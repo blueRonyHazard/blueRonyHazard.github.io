@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+type Link = { label: string; href: string };
+type Preview =
+  | { kind: 'image'; src: string; alt: string }
+  | { kind: 'video'; src: string; alt: string; poster?: string }
+  | { kind: 'placeholder'; note: string };
+interface Props {
+  project: {
+    slug: string; name: string; period: string; role: string; summary: string;
+    stack: string[]; links: Link[]; preview: Preview;
+  };
+  headingLevel?: 'h2' | 'h3';
+}
+const { project: p, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const primary = p.links[0];
+---
+<article class="project" id={p.slug}>
+  <div class:list={['preview', { 'preview-empty': p.preview.kind === 'placeholder' }]}>
+    {p.preview.kind === 'image' && (
+      <img src={p.preview.src} alt={p.preview.alt} loading="lazy" decoding="async" width="1200" height="750" />
+    )}
+    {p.preview.kind === 'video' && (
+      <video src={p.preview.src} poster={p.preview.poster} autoplay muted loop playsinline preload="metadata" aria-label={p.preview.alt}></video>
+    )}
+    {p.preview.kind === 'placeholder' && (
+      <div class="placeholder">
+        <Icon name="play" />
+        <span class="mono">{p.preview.note}</span>
+      </div>
+    )}
+  </div>
+  <div class="body">
+    <p class="eyebrow">
+      {p.period && <>{p.period}<span class="sep">/</span></>}{p.role}
+    </p>
+    <H class="name">
+      {primary ? <a href={primary.href} target="_blank" rel="noopener" class="stretched">{p.name}<span class="sr-only"> (opens in a new tab)</span></a> : p.name}
+    </H>
+    <p class="summary">{p.summary}</p>
+    <ul class="tags" aria-label="Built with">
+      {p.stack.map((s) => <li class="tag">{s}</li>)}
+    </ul>
+    <div class="links">
+      {p.links.map((l) => (
+        <a class="arrow-link" href={l.href} target="_blank" rel="noopener">
+          {l.label} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> {p.name} (opens in a new tab)</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    overflow: hidden; transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+  .project:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .project:focus-within { border-color: var(--accent-line); }
+  .preview { aspect-ratio: 16 / 10; background: var(--bg-2); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .preview img, .preview video { width: 100%; height: 100%; object-fit: cover; }
+  .preview-empty {
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--bg-1);
+  }
+  .placeholder {
+    height: 100%; display: grid; place-content: center; justify-items: center; gap: var(--s-3);
+    color: var(--text-3); font-size: var(--fs-xs);
+  }
+  .placeholder :global(svg) {
+    width: 2.75rem; height: 2.75rem; padding: 0.8rem; border-radius: 50%;
+    border: 1px solid var(--line-strong); background: var(--bg-2); color: var(--text-2);
+  }
+  .body { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-5); flex: 1; }
+  .name { font-size: 1.25rem; }
+  .name a:hover { color: var(--accent-strong); }
+  /* whole card is clickable via the title link; other links sit above it */
+  .stretched::after { content: ''; position: absolute; inset: 0; }
+  .summary { color: var(--text-2); }
+  .links { display: flex; gap: var(--s-4); margin-top: auto; padding-top: var(--s-2); position: relative; z-index: 1; }
+  .tags { position: relative; z-index: 1; }
+</style>

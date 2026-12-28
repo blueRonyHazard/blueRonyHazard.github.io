@@ -1,0 +1,19 @@
+{
+  "name": "blueronyhazard-portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "news": "python3 scripts/fetch_news.py"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "astro": "^5.18.2"
+  }
+}

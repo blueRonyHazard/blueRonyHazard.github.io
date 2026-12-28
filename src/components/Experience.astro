@@ -1,0 +1,69 @@
+---
+import { experience } from '../data/data.js';
+// Placeholders (empty `text`) appear only in `npm run dev`, never in the build.
+const showDrafts = import.meta.env.DEV;
+---
+<ol class="rows timeline">
+  {experience.map((job) => {
+    const bullets = job.highlights.filter((h) => h.text || showDrafts);
+    return (
+      <li class:list={['job', { edu: job.kind === 'education' }]}>
+        <p class="when mono">
+          <time>{job.start}</time> – <time>{job.end}</time>
+        </p>
+        <div class="what">
+          <h3>
+            {job.role}
+            <span class="at">{job.company}</span>
+          </h3>
+          {(job.team || job.location) && (
+            <p class="meta mono">
+              {job.team}{job.team && job.location && <span class="sep">·</span>}{job.location}
+            </p>
+          )}
+          {bullets.length > 0 && (
+            <ul class="bullets">
+              {bullets.map((b) =>
+                b.text ? <li>{b.text}</li> : <li class="draft">Add a metric: {b.hint}</li>
+              )}
+            </ul>
+          )}
+        </div>
+        {job.kind === 'education' && <span class="kind mono">Education</span>}
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .job {
+    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: var(--s-5);
+    padding: var(--s-5) var(--s-2);
+  }
+  .when { font-size: var(--fs-xs); color: var(--text-3); padding-top: 0.2rem; white-space: nowrap; }
+  h3 { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
+  .at { display: block; font-weight: 400; color: var(--text-2); font-size: var(--fs-base); margin-top: 0.15rem; }
+  .meta { font-size: var(--fs-xs); color: var(--text-3); margin-top: var(--s-2); }
+  .meta .sep { margin-inline: 0.5em; }
+  .bullets { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
+  .bullets li { position: relative; padding-left: 1.1rem; color: var(--text-2); }
+  .bullets li::before {
+    content: ''; position: absolute; left: 0; top: 0.7em; width: 0.4rem; height: 1px; background: var(--accent);
+  }
+  .bullets li.draft {
+    color: var(--text-3); font-style: italic; border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm); padding: 0.35rem 0.6rem 0.35rem 1.4rem;
+  }
+  .bullets li.draft::before { left: 0.6rem; top: 1em; }
+  .edu h3 { font-weight: 500; }
+  .kind {
+    font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    border: 1px solid var(--accent-line); border-radius: 999px; padding: 0.2rem 0.55rem; height: fit-content;
+  }
+  @media (max-width: 40rem) {
+    .job { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); }
+    .when { grid-column: 1; }
+    .what { grid-column: 1 / -1; grid-row: 2; }
+    .kind { grid-column: 2; grid-row: 1; }
+  }
+</style>

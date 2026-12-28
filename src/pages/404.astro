@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <header class="page-head container">
+    <p class="eyebrow">404</p>
+    <h1>That page doesn't exist.</h1>
+    <p>It may have moved when the site was rebuilt. Try one of these instead.</p>
+    <p class="links">
+      <a class="arrow-link" href="/">Home <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="arrow-link" href="/projects/">Projects <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="arrow-link" href="/news/">Reading <span class="arrow" aria-hidden="true">→</span></a>
+    </p>
+  </header>
+</Base>
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+</style>

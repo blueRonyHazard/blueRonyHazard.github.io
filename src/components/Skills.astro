@@ -1,0 +1,18 @@
+---
+import { skills } from '../data/data.js';
+---
+<dl class="skills">
+  {skills.map((row) => (
+    <div class="row">
+      <dt class="eyebrow">{row.group}</dt>
+      <dd><ul class="tags">{row.items.map((s) => <li class="tag">{s}</li>)}</ul></dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .skills { margin: 0; display: grid; gap: var(--s-4); }
+  .row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-4); align-items: baseline; }
+  dd { margin: 0; }
+  @media (max-width: 40rem) { .row { grid-template-columns: 1fr; gap: var(--s-2); } }
+</style>

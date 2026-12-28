@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects, academic } from '../data/data.js';
+---
+<Base title="Projects" description="Side projects by Pritam Ghosh: a storage engine in Rust, a browser artillery game and a study of PageRank.">
+  <header class="page-head container">
+    <p class="eyebrow">Projects</p>
+    <h1>Things I've built.</h1>
+    <p>Side projects and research, mostly about how data is stored, ranked and moved around.</p>
+  </header>
+
+  <section class="container" aria-label="Projects">
+    <div class="grid">
+      {projects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="academic-title">
+    <div class="section-head"><h2 id="academic-title">Academic work</h2></div>
+    <ul class="rows">
+      {academic.map((a) => (
+        <li class="acad">
+          <span class="mono when">{a.period}</span>
+          <div>
+            <h3>{a.name}</h3>
+            <p class="muted">{a.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--s-5); }
+  .acad { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5) var(--s-2); }
+  .when { font-size: var(--fs-xs); color: var(--text-3); padding-top: 0.2rem; }
+  h3 { font-size: var(--fs-md); margin-bottom: var(--s-1); }
+  @media (max-width: 40rem) { .acad { grid-template-columns: 1fr; gap: var(--s-1); } }
+</style>

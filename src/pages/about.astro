@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Terminal from '../components/Terminal.astro';
+import { profile, achievements } from '../data/data.js';
+---
+<Base title="About" description={`About ${profile.name}: experience at AWS, Microsoft and Samsung R&D, skills and education.`}>
+  <header class="page-head container">
+    <p class="eyebrow">About</p>
+    <h1>Building reliable systems for {profile.years} years.</h1>
+    <p>
+      I'm a software engineer at {profile.company} in London, on the {profile.team} team. Before that I
+      worked on hybrid networking for Microsoft Azure and on 4G modem software at Samsung R&amp;D. I care
+      most about system design, automation and operational excellence, and I enjoy mentoring other engineers.
+    </p>
+  </header>
+
+  <section class="section container" aria-labelledby="exp-title">
+    <div class="section-head"><h2 id="exp-title">Experience</h2></div>
+    <Experience />
+  </section>
+
+  <section class="section container" aria-labelledby="skills-title">
+    <div class="section-head"><h2 id="skills-title">Skills</h2></div>
+    <Skills />
+  </section>
+
+  <section class="section container" aria-labelledby="ach-title">
+    <div class="section-head"><h2 id="ach-title">Achievements</h2></div>
+    <ul class="rows achievements">
+      {achievements.map((a) => <li>{a}</li>)}
+    </ul>
+  </section>
+
+  <div class="section container">
+    <p class="eyebrow term-eyebrow">For the curious: the same info, in a terminal</p>
+    <Terminal />
+  </div>
+</Base>
+
+<style>
+  .achievements li { padding: var(--s-4) var(--s-2); color: var(--text-2); }
+  .term-eyebrow { margin-bottom: var(--s-4); }
+</style>

@@ -1,0 +1,171 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import { profile, links, nav } from '../data/data.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = profile.description, image = '/og.png' } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === '/' ? path === '/' : path.startsWith(h);
+};
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="author" content={profile.name} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.role,
+      worksFor: { '@type': 'Organization', name: profile.company },
+      address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
+      url: Astro.site,
+      sameAs: links.map((l) => l.href),
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+          <span class="brand-mark" aria-hidden="true">PG</span>
+          <span class="brand-name">{profile.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-cta">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Have an interesting problem?</h2>
+            <p class="muted">I'm always happy to talk about distributed systems, storage, or a role on a team that builds them.</p>
+          </div>
+          <div class="footer-actions">
+            <CopyEmail />
+            <a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" /> Send email</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="mono footer-meta">© {year} {profile.name} · {profile.location}</p>
+          <ul class="footer-links" aria-label="Elsewhere">
+            {links.map((l) => (
+              <li>
+                <a class="icon-link" href={l.href} rel="me noopener" target="_blank">
+                  <Icon name={l.icon} />
+                  <span class="sr-only">{l.label} (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="icon-link" href="https://github.com/blueRonyHazard/blueRonyHazard.github.io" rel="noopener" target="_blank">
+                <Icon name="terminal" />
+                <span class="sr-only">Source code of this site (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <Icon name="check" /><span id="toast-text"></span>
+    </div>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(8, 9, 11, 0.78);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 3.75rem; gap: var(--s-4); }
+  .brand { display: inline-flex; align-items: center; gap: var(--s-3); font-weight: 600; font-size: var(--fs-sm); }
+  .brand-mark {
+    display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
+    border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
+    background: var(--bg-2); font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
+  }
+  .nav-list { display: flex; gap: var(--s-1); }
+  .nav-list a {
+    display: block; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm);
+    font-size: var(--fs-sm); color: var(--text-2); transition: color 0.15s, background 0.15s;
+  }
+  .nav-list a:hover { color: var(--text-1); background: var(--bg-2); }
+  .nav-list a[aria-current='page'] { color: var(--text-1); background: var(--bg-2); box-shadow: inset 0 -1px 0 var(--accent); }
+  main:focus { outline: none; }
+
+  .site-footer { border-top: 1px solid var(--line); background: var(--bg-1); margin-top: var(--s-7); }
+  .footer-cta {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-5);
+    padding-block: var(--s-6);
+  }
+  .footer-cta h2 { font-size: var(--fs-lg); margin: var(--s-2) 0; }
+  .footer-cta .muted { max-width: 32rem; }
+  .footer-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
+    padding-block: var(--s-4); border-top: 1px solid var(--line);
+  }
+  .footer-meta { font-size: var(--fs-xs); color: var(--text-3); }
+  .footer-links { display: flex; gap: var(--s-1); }
+
+  @media (max-width: 40rem) {
+    .brand-name { display: none; }
+    .nav-list a { padding: 0.4rem 0.55rem; }
+  }
+</style>

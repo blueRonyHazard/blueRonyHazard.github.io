@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+import { allNews, newsUpdated, CATEGORY_LABEL } from '../lib/news';
+
+const items = allNews();
+const counts = items.reduce<Record<string, number>>((m, it) => ((m[it.category] = (m[it.category] ?? 0) + 1), m), {});
+const filters = [['all', 'All'], ...Object.entries(CATEGORY_LABEL)] as [string, string][];
+const updated = newsUpdated
+  ? new Date(newsUpdated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
+  : null;
+---
+<Base title="Reading" description="Tech headlines from Hacker News, engineering blogs and the tech press, refreshed every few hours.">
+  <header class="page-head container">
+    <p class="eyebrow">Reading</p>
+    <h1>What I'm reading.</h1>
+    <p>
+      Headlines from Hacker News, engineering blogs and the tech press, refreshed every three hours.
+      Every link goes to the original publisher.
+    </p>
+    {updated && <p class="mono updated">Last updated {updated} UK time</p>}
+  </header>
+
+  <section class="container" aria-label="Headlines">
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Filter by source">
+        {filters.map(([key, label], i) => (
+          <button type="button" class="chip" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {label} <span class="count">{key === 'all' ? items.length : (counts[key] ?? 0)}</span>
+          </button>
+        ))}
+      </div>
+      <label class="search">
+        <span class="sr-only">Search headlines</span>
+        <input type="search" id="news-search" placeholder="Search headlines" />
+      </label>
+    </div>
+    <p class="mono status" id="news-status" role="status" aria-live="polite">{items.length} headlines</p>
+    {items.length > 0
+      ? <NewsList items={items} showHost />
+      : <p class="muted">No headlines yet. They're refreshed every three hours.</p>}
+    <p class="muted empty" id="news-empty" hidden>Nothing matches that search.</p>
+    <div class="more-wrap"><button type="button" class="btn" id="news-more" hidden>Show more</button></div>
+  </section>
+</Base>
+
+<script>
+  // Progressive enhancement: every headline is already in the HTML; this only hides rows.
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.news-row'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const search = document.getElementById('news-search') as HTMLInputElement | null;
+  const status = document.getElementById('news-status');
+  const empty = document.getElementById('news-empty');
+  const valid = chips.map((c) => c.dataset.filter);
+  let cat = new URLSearchParams(location.search).get('c') ?? 'all';
+  if (!valid.includes(cat)) cat = 'all';
+  let q = '';
+  const PAGE = 30;
+  let limit = PAGE;
+  const more = document.getElementById('news-more') as HTMLButtonElement | null;
+
+  const apply = () => {
+    let matched = 0;
+    for (const r of rows) {
+      const ok = (cat === 'all' || r.dataset.category === cat) && (!q || (r.dataset.search ?? '').includes(q));
+      if (ok) matched++;
+      r.hidden = !ok || matched > limit;
+    }
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
+    const shown = Math.min(matched, limit);
+    if (status) status.textContent = matched > shown ? `Showing ${shown} of ${matched} headlines` : `${matched} headline${matched === 1 ? '' : 's'}`;
+    if (empty) empty.hidden = matched > 0;
+    if (more) more.hidden = matched <= limit;
+  };
+  more?.addEventListener('click', () => {
+    const firstNew = rows.filter((r) => r.hidden)[0];
+    limit += PAGE; apply();
+    firstNew?.querySelector<HTMLAnchorElement>('.news-title')?.focus();
+  });
+  chips.forEach((c) => c.addEventListener('click', () => {
+    cat = c.dataset.filter ?? 'all';
+    limit = PAGE;
+    history.replaceState(null, '', cat === 'all' ? location.pathname : `?c=${cat}`);
+    apply();
+  }));
+  search?.addEventListener('input', () => { q = search.value.trim().toLowerCase(); limit = PAGE; apply(); });
+  apply();
+</script>
+
+<style>
+  .updated { margin-top: var(--s-3); font-size: var(--fs-xs); color: var(--text-3); }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: space-between; align-items: center; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    height: 2.25rem; padding-inline: var(--s-3); border-radius: 999px; cursor: pointer;
+    font-size: var(--fs-sm); color: var(--text-2); background: var(--bg-1); border: 1px solid var(--line);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .chip:hover { color: var(--text-1); border-color: var(--line-strong); }
+  .chip[aria-pressed='true'] { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent-line); }
+  .count { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-3); }
+  .search input {
+    height: 2.25rem; width: min(100%, 16rem); padding-inline: var(--s-3);
+    font: inherit; font-size: var(--fs-sm); color: var(--text-1);
+    background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .search input::placeholder { color: var(--text-3); }
+  .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .status { margin: var(--s-4) var(--s-2) var(--s-2); font-size: var(--fs-xs); color: var(--text-3); }
+  .empty { padding: var(--s-5) var(--s-2); }
+  .more-wrap { display: flex; justify-content: center; margin-top: var(--s-5); }
+  @media (max-width: 40rem) { .search, .search input { width: 100%; } }
+</style>

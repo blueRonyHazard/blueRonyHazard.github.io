@@ -1,0 +1,62 @@
+---
+import { fmtDate, host, type NewsItem } from '../lib/news';
+interface Props { items: NewsItem[]; showHost?: boolean }
+const { items, showHost = false } = Astro.props;
+---
+<ol class="rows news" data-news-list>
+  {items.map((it) => (
+    <li class="news-row" data-category={it.category} data-search={`${it.title} ${it.source}`.toLowerCase()}>
+      <time class="news-date mono" datetime={it.published ?? undefined}>{fmtDate(it.published)}</time>
+      <div class="news-main">
+        <a class="news-title" href={it.url} target="_blank" rel="noopener">
+          {it.title}<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        {(showHost || it.category === 'hn') && (
+          <p class="news-meta mono">
+            {showHost && <span>{host(it.url)}</span>}
+            {it.category === 'hn' && (
+              <span>
+                ▲ {it.points} ·{' '}
+                {it.discuss && it.discuss !== it.url
+                  ? <a href={it.discuss} target="_blank" rel="noopener">{it.comments} comment{it.comments === 1 ? '' : 's'}</a>
+                  : <>{it.comments} comment{it.comments === 1 ? '' : 's'}</>}
+              </span>
+            )}
+          </p>
+        )}
+      </div>
+      <span class="news-source mono" data-cat={it.category}>{it.source}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .news-row {
+    display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: var(--s-4);
+    align-items: baseline; padding: var(--s-4) var(--s-2);
+    transition: background 0.15s;
+  }
+  .news-row:hover { background: rgba(255, 255, 255, 0.02); }
+  .news-date { font-size: var(--fs-xs); color: var(--text-3); white-space: nowrap; }
+  .news-title { font-weight: 500; line-height: 1.45; transition: color 0.15s; }
+  .news-title:hover { color: var(--accent-strong); }
+  .news-meta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-1); font-size: var(--fs-xs); color: var(--text-3); }
+  .news-meta a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+  .news-meta a:hover { color: var(--accent-strong); }
+  .news-source {
+    font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-3); white-space: nowrap; text-align: right;
+  }
+  .news-source[data-cat='hn'] { color: #fb923c; }
+  .news-source[data-cat='engineering'] { color: var(--accent); }
+  @media (max-width: 40rem) {
+    .news-row {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: 'main main' 'date source';
+      row-gap: var(--s-2); column-gap: var(--s-3);
+    }
+    .news-main { grid-area: main; }
+    .news-date { grid-area: date; }
+    .news-source { grid-area: source; text-align: left; }
+  }
+</style>

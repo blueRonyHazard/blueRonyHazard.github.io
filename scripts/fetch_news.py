@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "data" / "news.json"
+OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "news.json"
 PER_SOURCE = 12
 UA = "blueronyhazard.github.io news fetcher (+https://blueronyhazard.github.io)"
 
