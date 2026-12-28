@@ -14,6 +14,7 @@ const data = {
   <div class="term-bar">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <h2 id="term-title" class="mono">pritam@london: ~</h2>
+    <slot name="actions" />
   </div>
   <div class="term-body mono" id="term-body">
     <div id="term-out" role="log" aria-live="polite" aria-label="Terminal output">
@@ -113,7 +114,7 @@ const data = {
   .term:focus-within { border-color: var(--accent-line); }
   .term { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-1); overflow: hidden; }
   .term-bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
-  .term-bar h2 { font-size: var(--fs-xs); font-weight: 400; color: var(--text-3); letter-spacing: 0; }
+  .term-bar h2 { font-size: var(--fs-xs); font-weight: 400; color: var(--text-3); letter-spacing: 0; flex: 1; }
   .dots { display: flex; gap: 6px; }
   .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-3); border: 1px solid var(--line-strong); }
   .term-body { height: 17rem; overflow-y: auto; padding: var(--s-4); font-size: 0.8125rem; line-height: 1.7; cursor: text; }

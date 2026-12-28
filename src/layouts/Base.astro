@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import Snow from '../components/Snow.astro';
+import TerminalDock from '../components/TerminalDock.astro';
 import { profile, links, nav } from '../data/data.js';
 
 interface Props {
@@ -135,7 +136,7 @@ const year = new Date().getFullYear();
             ))}
             <li>
               <a class="icon-link" href="https://github.com/blueRonyHazard/blueRonyHazard.github.io" rel="noopener" target="_blank">
-                <Icon name="terminal" />
+                <Icon name="code" />
                 <span class="sr-only">Source code of this site (opens in a new tab)</span>
               </a>
             </li>
@@ -144,6 +145,7 @@ const year = new Date().getFullYear();
       </div>
     </footer>
 
+    <TerminalDock />
     <Snow />
 
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
@@ -180,7 +182,7 @@ const year = new Date().getFullYear();
   .snow-toggle[aria-pressed='true'] { color: var(--accent-2); border-color: var(--line-strong); }
   .snow-toggle svg { width: 1.05rem; height: 1.05rem; }
   .nav-list a {
-    display: block; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm);
+    display: block; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); white-space: nowrap;
     font-size: var(--fs-sm); color: var(--text-2); transition: color 0.15s, background 0.15s;
   }
   .nav-list a:hover { color: var(--text-1); background: var(--bg-2); }
@@ -204,6 +206,14 @@ const year = new Date().getFullYear();
 
   @media (max-width: 40rem) {
     .brand-name { display: none; }
-    .nav-list a { padding: 0.4rem 0.55rem; }
+    .nav-list a { padding: 0.4rem 0.5rem; }
+    /* the photo already links home, so free up room for the other links */
+    .nav-list li:first-child { display: none; }
+    .header-inner { gap: var(--s-2); }
+  }
+  @media (max-width: 22.4rem) {
+    .nav-list { gap: 0; }
+    .nav-list a { padding: 0.4rem 0.4rem; font-size: 0.8125rem; }
+    .brand-mark { width: 2.1rem; height: 2.1rem; }
   }
 </style>

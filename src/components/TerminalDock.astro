@@ -1,0 +1,81 @@
+---
+// A small >_ button fixed to the bottom-right corner of every page. It opens
+// the terminal in a compact window; Escape, the close button or the >_ button
+// hide it again, and focus returns to where it was.
+import Terminal from './Terminal.astro';
+import Icon from './Icon.astro';
+---
+<div class="dock">
+  <div class="dock-panel" id="term-panel" role="dialog" aria-labelledby="term-title" hidden>
+    <Terminal>
+      <button slot="actions" type="button" class="dock-close" id="term-close" aria-label="Close terminal">
+        <Icon name="x" />
+      </button>
+    </Terminal>
+  </div>
+  <button type="button" class="dock-btn mono" id="term-launch" aria-controls="term-panel" aria-expanded="false" title="Open terminal">
+    <span aria-hidden="true">&gt;_</span><span class="sr-only">Open terminal</span>
+  </button>
+</div>
+
+<script>
+  const panel = document.getElementById('term-panel');
+  const launch = document.getElementById('term-launch') as HTMLButtonElement | null;
+  const close = document.getElementById('term-close');
+  const input = document.getElementById('term-in') as HTMLInputElement | null;
+
+  if (panel && launch) {
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      panel.hidden = !open;
+      launch.setAttribute('aria-expanded', String(open));
+      launch.title = open ? 'Close terminal' : 'Open terminal';
+      if (open) input?.focus({ preventScroll: true });
+      else if (restoreFocus) launch.focus({ preventScroll: true });
+    };
+    launch.addEventListener('click', () => setOpen(panel.hidden));
+    close?.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); setOpen(false); }
+    });
+    // Click outside closes it, without stealing focus from what was clicked.
+    document.addEventListener('pointerdown', (e) => {
+      const t = e.target as Node;
+      if (!panel.hidden && !panel.contains(t) && !launch.contains(t)) setOpen(false, false);
+    });
+  }
+</script>
+
+<style>
+  .dock {
+    position: fixed; right: var(--s-5); bottom: var(--s-5); z-index: 45;
+    display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-3);
+  }
+  .dock-btn {
+    display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+    font-size: 0.95rem; font-weight: 500; letter-spacing: -0.04em; cursor: pointer;
+    color: var(--accent-text); background: var(--bg-2); border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s var(--ease), background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .dock-btn:hover { transform: translateY(-2px); background: var(--bg-3); border-color: var(--line-hover); color: var(--accent-strong); }
+  .dock-btn[aria-expanded='true'] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+  .dock-panel {
+    width: min(30rem, calc(100vw - 2.5rem));
+    box-shadow: var(--shadow), 0 0 0 1px var(--line);
+    border-radius: var(--radius-lg);
+    transform-origin: bottom right;
+    animation: dock-in 0.18s var(--ease);
+  }
+  @keyframes dock-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  .dock-panel :global(.term-body) { height: min(20rem, 55vh); }
+  .dock-close {
+    display: grid; place-items: center; width: 1.6rem; height: 1.6rem; margin: -0.25rem -0.35rem -0.25rem 0;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-3); cursor: pointer;
+  }
+  .dock-close:hover { color: var(--text-1); background: var(--bg-2); }
+  .dock-close :global(svg) { width: 0.95rem; height: 0.95rem; }
+  @media (max-width: 40rem) {
+    .dock { right: var(--s-4); bottom: var(--s-4); }
+    .dock-btn { width: 2.75rem; height: 2.75rem; }
+  }
+</style>

@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
-import Terminal from '../components/Terminal.astro';
 import Explorer from '../components/Explorer.astro';
 import type { ExplorerNode } from '../lib/explorer';
 import { profile, experience, skills } from '../data/data.js';
@@ -19,7 +18,6 @@ const tree: ExplorerNode[] = [
     kind: 'folder', name: 'skills', target: 'skills',
     children: skills.map((s) => ({ name: `${slugify(s.group)}.txt`, target: `skill-${slugify(s.group)}`, hint: s.group })),
   },
-  { kind: 'file', name: 'terminal.sh', target: 'terminal' },
 ];
 ---
 <Base title="About" description={`About ${profile.name}: experience at AWS, Microsoft and Samsung R&D, skills and education.`}>
@@ -47,10 +45,6 @@ const tree: ExplorerNode[] = [
         <Skills />
       </section>
 
-      <div class="section" id="terminal">
-        <p class="eyebrow term-eyebrow">For the curious: the same info, in a terminal</p>
-        <Terminal />
-      </div>
     </div>
   </div>
 </Base>
@@ -63,7 +57,6 @@ const tree: ExplorerNode[] = [
   .content { min-width: 0; }
   .content .page-head { padding-top: 0; }
   .content .section { padding-block: var(--s-6); }
-  .term-eyebrow { margin-bottom: var(--s-4); }
 
   @media (max-width: 56rem) {
     .about { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
