@@ -1,7 +1,5 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 /* ---------------------------------------------------------------- tokens */
 /*
@@ -72,9 +70,9 @@
   --snow: 255, 255, 255; /* snow colour as r,g,b */
 
   /* type */
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif; /* headings */
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans); /* headings */
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -156,14 +154,13 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: 1.65;
-  font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
 }
 main { flex: 1; }
 img, video, svg { display: block; max-width: 100%; }
 h1, h2, h3 {
-  margin: 0; line-height: 1.1; letter-spacing: -0.01em; font-weight: 650;
-  font-family: var(--font-display); font-optical-sizing: auto;
+  margin: 0; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600;
+  font-family: var(--font-display);
 }
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
