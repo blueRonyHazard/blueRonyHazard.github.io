@@ -63,6 +63,7 @@
   --header-bg: rgba(0, 32, 41, 0.84);
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   --hover-row: rgba(255, 255, 255, 0.03);
+  --cursor-glow: rgba(62, 146, 204, 0.13); /* Blue Bell */
 
   --ok: #4ade80;
   --err: #f87171;
@@ -126,6 +127,7 @@
     radial-gradient(34rem 20rem at 5% 0%, rgba(120, 40, 50, 0.28), transparent 70%);
   --header-bg: rgba(12, 22, 14, 0.84);
   --hover-row: rgba(167, 201, 87, 0.05);
+  --cursor-glow: rgba(167, 201, 87, 0.1); /* Yellow Green */
 
   --ok: var(--yellow-green);
 

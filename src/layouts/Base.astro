@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import Snow from '../components/Snow.astro';
 import TerminalDock from '../components/TerminalDock.astro';
+import CursorGlow from '../components/CursorGlow.astro';
 import { profile, links, nav } from '../data/data.js';
 
 interface Props {
@@ -145,6 +146,7 @@ const year = new Date().getFullYear();
       </div>
     </footer>
 
+    <CursorGlow />
     <TerminalDock />
     <Snow />
 
