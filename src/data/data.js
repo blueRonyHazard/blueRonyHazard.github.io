@@ -11,7 +11,7 @@ export const profile = {
   location: 'London, UK',
   years: '7+',
   email: 'pritam.ghosh2411@gmail.com',
-  photo: 'https://avatars.githubusercontent.com/u/26222499?v=4',
+  photo: '/images/profile.webp', // 480x480 square crop; shown in a circle on the home page
   // Shown in search results and link previews.
   description:
     'Pritam Ghosh is a software engineer at Amazon Web Services in London, building backend systems, distributed cloud services and the automation around them.',

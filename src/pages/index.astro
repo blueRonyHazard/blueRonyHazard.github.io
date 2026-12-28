@@ -28,7 +28,7 @@ const news = latestNews(5);
     </div>
 
     <aside class="hero-side" aria-label="Profile">
-      <img class="avatar" src={profile.photo} alt={`Portrait of ${profile.name}`} width="160" height="160" />
+      <img class="avatar" src={profile.photo} alt={`Portrait of ${profile.name}`} width="184" height="184" />
       <p class="side-text muted">
         {profile.years} years across AWS, Microsoft and Samsung R&amp;D.<br />
         Currently on {profile.team} at AWS.
@@ -83,7 +83,7 @@ const news = latestNews(5);
     padding-left: var(--s-6); border-left: 1px solid var(--line); align-self: center;
   }
   .avatar {
-    width: 9rem; height: 9rem; border-radius: 50%; border: 1px solid var(--line-strong); object-fit: cover;
+    width: 11.5rem; height: 11.5rem; border-radius: 50%; border: 1px solid var(--line-strong); object-fit: cover;
     background: var(--bg-2); overflow: hidden; color: transparent; font-size: 0;
   }
   .side-text { font-size: var(--fs-sm); }
@@ -93,7 +93,7 @@ const news = latestNews(5);
   @media (max-width: 52rem) {
     .hero { grid-template-columns: 1fr; }
     .hero-side { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: var(--s-5); }
-    .avatar { width: 6rem; height: 6rem; }
+    .avatar { width: 7.5rem; height: 7.5rem; }
     .grid-2 { grid-template-columns: 1fr; }
   }
 </style>
