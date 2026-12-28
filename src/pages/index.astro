@@ -6,6 +6,8 @@ import NewsList from '../components/NewsList.astro';
 import { profile, links, projects } from '../data/data.js';
 import { latestNews } from '../lib/news';
 
+// Selected work is hidden from Home for now; set to true to bring it back.
+const SHOW_SELECTED_WORK = false;
 const featured = projects.filter((p) => p.featured);
 const news = latestNews(5);
 ---
@@ -13,7 +15,7 @@ const news = latestNews(5);
   <section class="hero container">
     <div class="hero-main">
       <p class="eyebrow">{profile.name}<span class="sep">/</span>{profile.location}</p>
-      <h1>Backend &amp; distributed <span class="accent">systems</span> engineer.</h1>
+      <h1>Software Engineer, <span class="accent">Backend</span> Distributed Systems.</h1>
       <p class="lede">
         I'm a software engineer at {profile.company}, working on {profile.team}. I build backend
         services, distributed cloud systems and the automation that keeps them reliable. On the side
@@ -49,6 +51,7 @@ const news = latestNews(5);
     </aside>
   </section>
 
+  {SHOW_SELECTED_WORK && (
   <section class="section container" aria-labelledby="work-title">
     <div class="section-head">
       <h2 id="work-title">Selected work</h2>
@@ -58,15 +61,16 @@ const news = latestNews(5);
       {featured.map((p) => <ProjectCard project={p} />)}
     </div>
   </section>
+  )}
 
   <section class="section container" aria-labelledby="reading-title">
     <div class="section-head">
-      <h2 id="reading-title">Latest reading</h2>
-      <a class="arrow-link" href="/news/">All headlines <span class="arrow" aria-hidden="true">→</span></a>
+      <h2 id="reading-title">Latest from Blog Search</h2>
+      <a class="arrow-link" href="/blog-search/">Search all posts <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     {news.length > 0
       ? <NewsList items={news} />
-      : <p class="muted">Headlines are refreshed every few hours. <a class="text-link" href="/news/">See the reading page</a>.</p>}
+      : <p class="muted">Posts are refreshed every few hours. <a class="text-link" href="/blog-search/">Open Blog Search</a>.</p>}
   </section>
 </Base>
 
@@ -75,7 +79,7 @@ const news = latestNews(5);
     display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s-6);
     padding-block: var(--s-7);
   }
-  h1 { font-size: var(--fs-xl); margin-top: var(--s-4); letter-spacing: -0.035em; max-width: 14ch; }
+  h1 { font-size: var(--fs-xl); margin-top: var(--s-4); letter-spacing: -0.035em; max-width: 15ch; }
   .lede { margin-top: var(--s-5); font-size: var(--fs-md); color: var(--text-2); max-width: 38rem; line-height: 1.7; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
   .hero-side {

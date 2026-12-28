@@ -7,7 +7,7 @@
  * Two palettes, chosen per visitor by the date in their own browser
  * (see the inline script in src/layouts/Base.astro):
  *   default  -> blue palette (Blue Bell, Baltic Blue, Deep Space Blue, Yale Blue)
- *   festive  -> 1 Nov to 1 Jan (Ink Black, Deep Ocean, Jungle Teal, Peach Glow, Racing Red)
+ *   festive  -> 1 Nov to 1 Jan, light (Platinum, Deep Crimson, Brick Ember, Sea Green, Pine Teal)
  * Preview either with ?season=festive or ?season=default on any page.
  *
  * --accent       large text, buttons, icons, focus rings
@@ -24,12 +24,12 @@
   --deep-space-blue-2: #16324f;
   --yale-blue: #18435a;
 
-  /* palette: festive */
-  --ink-black: #071e22;
-  --deep-ocean: #1d7874;
-  --jungle-teal: #679289;
-  --peach-glow: #f4c095;
-  --racing-red: #ee2e31;
+  /* palette: festive (light) */
+  --platinum: #f3f4f6;
+  --deep-crimson: #8e0413;
+  --brick-ember: #cb0b0a;
+  --sea-green: #568d66;
+  --pine-teal: #004733;
 
   /* surfaces, darkest to lightest */
   --bg-0: var(--deep-space-blue);
@@ -92,34 +92,42 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* festive: 1 November to 1 January */
+/* festive: 1 November to 1 January. A light theme: the reds are only
+   readable on Platinum (Brick Ember 5.3:1, Deep Crimson 8.8:1), not on dark green. */
 :root[data-season='festive'] {
-  --bg-0: var(--ink-black);
-  --bg-1: #0a2c2e; /* Ink Black + 15% Deep Ocean */
-  --bg-2: #0d3739; /* + 28% */
-  --bg-3: #104444; /* + 42% */
+  color-scheme: light;
 
-  --line: rgba(103, 146, 137, 0.2);   /* Jungle Teal */
-  --line-strong: rgba(103, 146, 137, 0.38);
-  --line-hover: rgba(103, 146, 137, 0.6);
+  --bg-0: var(--platinum);
+  --bg-1: #ffffff;
+  --bg-2: #e8eaed; /* Platinum, one step darker */
+  --bg-3: #dde1e5;
 
-  --text-1: #f3ece4;
-  --text-2: #bccfc9;
-  --text-3: #8fb0a8;
+  --line: rgba(0, 71, 51, 0.12);       /* Pine Teal */
+  --line-strong: rgba(0, 71, 51, 0.22);
+  --line-hover: rgba(0, 71, 51, 0.36);
 
-  --accent: var(--peach-glow);
-  --accent-text: var(--peach-glow);
-  --accent-strong: #f8d9bf;
-  --accent-soft: rgba(244, 192, 149, 0.12);
-  --accent-line: rgba(244, 192, 149, 0.42);
-  --accent-2: var(--racing-red);
-  --on-accent: var(--ink-black);
+  --text-1: var(--pine-teal);
+  --text-2: #2e5a4b;
+  --text-3: #4a6a5d;
+
+  --accent: var(--brick-ember);
+  --accent-text: var(--deep-crimson);
+  --accent-strong: #6a030e; /* hover */
+  --accent-soft: rgba(203, 11, 10, 0.08);
+  --accent-line: rgba(203, 11, 10, 0.35);
+  --accent-2: var(--sea-green);
+  --on-accent: #ffffff;
 
   --glow:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(29, 120, 116, 0.32), transparent 60%),
-    radial-gradient(30rem 18rem at 5% 0%, rgba(238, 46, 49, 0.08), transparent 70%);
-  --header-bg: rgba(7, 30, 34, 0.84);
-  --hover-row: rgba(103, 146, 137, 0.06);
+    radial-gradient(60rem 30rem at 85% -10%, rgba(86, 141, 102, 0.16), transparent 60%),
+    radial-gradient(30rem 18rem at 5% 0%, rgba(203, 11, 10, 0.06), transparent 70%);
+  --header-bg: rgba(243, 244, 246, 0.86);
+  --shadow: 0 10px 30px rgba(0, 40, 30, 0.14);
+  --hover-row: rgba(0, 71, 51, 0.04);
+
+  --ok: #15803d;
+  --err: #b91c1c;
+  --hn: #c2410c;
 }
 
 /* ------------------------------------------------------------------ base */
@@ -185,7 +193,7 @@ button { font: inherit; color: inherit; }
 .section-head h2 { font-size: var(--fs-lg); }
 .page-head { padding-block: var(--s-7) var(--s-6); }
 .page-head h1 { font-size: var(--fs-xl); margin-top: var(--s-3); }
-.page-head p { color: var(--text-2); font-size: var(--fs-md); max-width: 40rem; margin-top: var(--s-4); }
+.page-head p:not(.eyebrow) { color: var(--text-2); font-size: var(--fs-md); max-width: 40rem; margin-top: var(--s-4); }
 
 /* ------------------------------------------------------------ primitives */
 .eyebrow {

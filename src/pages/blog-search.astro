@@ -1,44 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
 import NewsList from '../components/NewsList.astro';
-import { allNews, newsUpdated, CATEGORY_LABEL } from '../lib/news';
+import { allNews, newsUpdated, TOPIC_LABEL, TOPIC_ORDER } from '../lib/news';
 
 const items = allNews();
-const counts = items.reduce<Record<string, number>>((m, it) => ((m[it.category] = (m[it.category] ?? 0) + 1), m), {});
-const filters = [['all', 'All'], ...Object.entries(CATEGORY_LABEL)] as [string, string][];
+const counts = items.reduce<Record<string, number>>((m, it) => ((m[it.topic] = (m[it.topic] ?? 0) + 1), m), {});
+const filters = [['all', 'All'], ...TOPIC_ORDER.map((t) => [t, TOPIC_LABEL[t]])] as [string, string][];
 const updated = newsUpdated
   ? new Date(newsUpdated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
   : null;
 ---
-<Base title="Reading" description="Tech headlines from Hacker News, engineering blogs and the tech press, refreshed every few hours.">
+<Base title="Blog Search" description="Search and filter tech headlines and engineering blog posts by topic: AI, Tech, AWS and Business. Refreshed every few hours.">
   <header class="page-head container">
-    <p class="eyebrow">Reading</p>
-    <h1>What I'm reading.</h1>
+    <p class="eyebrow">Blog Search</p>
+    <h1>Search engineering blogs and tech news.</h1>
     <p>
-      Headlines from Hacker News, engineering blogs and the tech press, refreshed every three hours.
-      Every link goes to the original publisher.
+      Posts from engineering blogs, Hacker News and the tech press, sorted into topics and refreshed
+      every three hours. Every link goes to the original publisher.
     </p>
     {updated && <p class="mono updated">Last updated {updated} UK time</p>}
   </header>
 
-  <section class="container" aria-label="Headlines">
+  <section class="container" aria-label="Posts">
+    <label class="search">
+      <span class="sr-only">Search posts</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="news-search" placeholder="Search posts, e.g. Lambda, Rust, agents" autocomplete="off" />
+      <kbd class="mono" aria-hidden="true">/</kbd>
+    </label>
     <div class="tools">
-      <div class="filters" role="group" aria-label="Filter by source">
+      <div class="filters" role="group" aria-label="Filter by topic">
         {filters.map(([key, label], i) => (
           <button type="button" class="chip" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>
             {label} <span class="count">{key === 'all' ? items.length : (counts[key] ?? 0)}</span>
           </button>
         ))}
       </div>
-      <label class="search">
-        <span class="sr-only">Search headlines</span>
-        <input type="search" id="news-search" placeholder="Search headlines" />
-      </label>
     </div>
-    <p class="mono status" id="news-status" role="status" aria-live="polite">{items.length} headlines</p>
+    <p class="mono status" id="news-status" role="status" aria-live="polite">{items.length} posts</p>
     {items.length > 0
       ? <NewsList items={items} showHost />
-      : <p class="muted">No headlines yet. They're refreshed every three hours.</p>}
+      : <p class="muted">No posts yet. They're refreshed every three hours.</p>}
     <p class="muted empty" id="news-empty" hidden>Nothing matches that search.</p>
     <div class="more-wrap"><button type="button" class="btn" id="news-more" hidden>Show more</button></div>
   </section>
@@ -62,13 +64,13 @@ const updated = newsUpdated
   const apply = () => {
     let matched = 0;
     for (const r of rows) {
-      const ok = (cat === 'all' || r.dataset.category === cat) && (!q || (r.dataset.search ?? '').includes(q));
+      const ok = (cat === 'all' || r.dataset.topic === cat) && (!q || (r.dataset.search ?? '').includes(q));
       if (ok) matched++;
       r.hidden = !ok || matched > limit;
     }
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
     const shown = Math.min(matched, limit);
-    if (status) status.textContent = matched > shown ? `Showing ${shown} of ${matched} headlines` : `${matched} headline${matched === 1 ? '' : 's'}`;
+    if (status) status.textContent = matched > shown ? `Showing ${shown} of ${matched} posts` : `${matched} post${matched === 1 ? '' : 's'}`;
     if (empty) empty.hidden = matched > 0;
     if (more) more.hidden = matched <= limit;
   };
@@ -83,6 +85,10 @@ const updated = newsUpdated
     history.replaceState(null, '', cat === 'all' ? location.pathname : `?c=${cat}`);
     apply();
   }));
+  addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === '/' && !(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) { e.preventDefault(); search?.focus(); }
+  });
   search?.addEventListener('input', () => { q = search.value.trim().toLowerCase(); limit = PAGE; apply(); });
   apply();
 </script>
@@ -100,15 +106,26 @@ const updated = newsUpdated
   .chip:hover { color: var(--text-1); border-color: var(--line-strong); }
   .chip[aria-pressed='true'] { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent-line); }
   .count { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-3); }
+  .search {
+    position: relative; display: flex; align-items: center; margin: var(--s-5) 0 var(--s-4);
+  }
+  .search svg { position: absolute; left: 1rem; width: 1.15rem; height: 1.15rem; color: var(--text-3); pointer-events: none; }
   .search input {
-    height: 2.25rem; width: min(100%, 16rem); padding-inline: var(--s-3);
-    font: inherit; font-size: var(--fs-sm); color: var(--text-1);
-    background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius);
+    width: 100%; height: 3.25rem; padding: 0 3rem 0 2.9rem;
+    font: inherit; font-size: var(--fs-md); color: var(--text-1);
+    background: var(--bg-1); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
   .search input::placeholder { color: var(--text-3); }
-  .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .search input:hover { border-color: var(--line-hover); }
+  .search input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search kbd {
+    position: absolute; right: 1rem; font-size: var(--fs-xs); color: var(--text-3);
+    border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0.1rem 0.45rem;
+  }
+  .search:focus-within kbd { display: none; }
   .status { margin: var(--s-4) var(--s-2) var(--s-2); font-size: var(--fs-xs); color: var(--text-3); }
   .empty { padding: var(--s-5) var(--s-2); }
   .more-wrap { display: flex; justify-content: center; margin-top: var(--s-5); }
-  @media (max-width: 40rem) { .search, .search input { width: 100%; } }
+  @media (max-width: 40rem) { .search kbd { display: none; } }
 </style>

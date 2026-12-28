@@ -28,7 +28,9 @@ const year = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#13293d" />
     <script is:inline>
@@ -45,7 +47,7 @@ const year = new Date().getFullYear();
           if (festive) {
             document.documentElement.setAttribute('data-season', 'festive');
             var t = document.querySelector('meta[name="theme-color"]');
-            if (t) t.setAttribute('content', '#071e22');
+            if (t) t.setAttribute('content', '#f3f4f6');
           }
         } catch (e) {}
       })();
@@ -84,7 +86,7 @@ const year = new Date().getFullYear();
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label={`${profile.name}, home`}>
-          <span class="brand-mark" aria-hidden="true">PG</span>
+          <img class="brand-mark" src="/images/avatar-96.webp" alt="" width="32" height="32" />
           <span class="brand-name">{profile.name}</span>
         </a>
         <nav aria-label="Main">
@@ -155,9 +157,9 @@ const year = new Date().getFullYear();
   .header-inner { display: flex; align-items: center; justify-content: space-between; height: 3.75rem; gap: var(--s-4); }
   .brand { display: inline-flex; align-items: center; gap: var(--s-3); font-weight: 600; font-size: var(--fs-sm); }
   .brand-mark {
-    display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
-    border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
-    background: var(--bg-2); font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-2);
+    width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--line-strong); background: var(--bg-2);
+    box-shadow: 0 0 0 2px var(--bg-0), 0 0 0 3px var(--accent-2);
   }
   .nav-list { display: flex; gap: var(--s-1); }
   .nav-list a {
