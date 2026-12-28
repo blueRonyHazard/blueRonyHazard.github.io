@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import NewsList from '../components/NewsList.astro';
+import NewsFeed from '../components/NewsFeed.astro';
 import { allNews, newsUpdated, TOPIC_LABEL, TOPIC_ORDER } from '../lib/news';
 
 const items = allNews();
@@ -36,10 +36,20 @@ const updated = newsUpdated
           </button>
         ))}
       </div>
+      <div class="views" role="group" aria-label="Layout">
+        <button type="button" class="view" data-view="tiles" aria-pressed="true" title="Tiles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+          <span class="sr-only">Tiles</span>
+        </button>
+        <button type="button" class="view" data-view="compact" aria-pressed="false" title="Compact list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          <span class="sr-only">Compact list</span>
+        </button>
+      </div>
     </div>
     <p class="mono status" id="news-status" role="status" aria-live="polite">{items.length} posts</p>
     {items.length > 0
-      ? <NewsList items={items} showHost />
+      ? <NewsFeed items={items} />
       : <p class="muted">No posts yet. They're refreshed every three hours.</p>}
     <p class="muted empty" id="news-empty" hidden>Nothing matches that search.</p>
     <div class="more-wrap"><button type="button" class="btn" id="news-more" hidden>Show more</button></div>
@@ -57,7 +67,7 @@ const updated = newsUpdated
   let cat = new URLSearchParams(location.search).get('c') ?? 'all';
   if (!valid.includes(cat)) cat = 'all';
   let q = '';
-  const PAGE = 30;
+  const PAGE = 24; // divides evenly into 2, 3 and 4 tile columns
   let limit = PAGE;
   const more = document.getElementById('news-more') as HTMLButtonElement | null;
 
@@ -75,10 +85,27 @@ const updated = newsUpdated
     if (more) more.hidden = matched <= limit;
   };
   more?.addEventListener('click', () => {
-    const firstNew = rows.filter((r) => r.hidden)[0];
+    const before = limit;
     limit += PAGE; apply();
-    firstNew?.querySelector<HTMLAnchorElement>('.news-title')?.focus();
+    // move focus to the first newly shown post, so keyboard users continue from there
+    const visible = rows.filter((r) => !r.hidden);
+    visible[before]?.querySelector<HTMLAnchorElement>('.title')?.focus();
   });
+
+  // Tiles / compact list switch, remembered per browser.
+  const feed = document.getElementById('news-feed');
+  const views = Array.from(document.querySelectorAll<HTMLButtonElement>('.view'));
+  const setView = (v: string) => {
+    if (!feed) return;
+    feed.dataset.view = v;
+    views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  };
+  views.forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.view ?? 'tiles';
+    setView(v);
+    try { localStorage.setItem('bh-news-view', v); } catch {}
+  }));
+  setView(feed?.dataset.view ?? 'tiles');
   chips.forEach((c) => c.addEventListener('click', () => {
     cat = c.dataset.filter ?? 'all';
     limit = PAGE;
@@ -106,6 +133,15 @@ const updated = newsUpdated
   .chip:hover { color: var(--text-1); border-color: var(--line-strong); }
   .chip[aria-pressed='true'] { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent-line); }
   .count { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-3); }
+  .views { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-1); }
+  .view {
+    display: grid; place-items: center; width: 2rem; height: 1.75rem; cursor: pointer;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-3);
+    transition: color 0.15s, background 0.15s;
+  }
+  .view:hover { color: var(--text-1); }
+  .view[aria-pressed='true'] { color: var(--text-1); background: var(--bg-3); }
+  .view svg { width: 1rem; height: 1rem; }
   .search {
     position: relative; display: flex; align-items: center; margin: var(--s-5) 0 var(--s-4);
   }

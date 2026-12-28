@@ -1,0 +1,98 @@
+---
+// News page results, shown either as compact tiles or as a compact one-line
+// list. Same markup for both; the container's data-view switches the layout.
+import { fmtDate, host, TOPIC_LABEL, type NewsItem } from '../lib/news';
+interface Props { items: NewsItem[] }
+const { items } = Astro.props;
+---
+<ol class="feed" id="news-feed" data-view="tiles">
+  {items.map((it) => {
+    const h = host(it.url);
+    const discuss = it.discuss && it.discuss !== it.url ? it.discuss : null;
+    return (
+      <li class="news-row card" data-topic={it.topic} data-search={`${it.title} ${it.source} ${TOPIC_LABEL[it.topic]}`.toLowerCase()}>
+        <p class="top mono">
+          <span class="topic" data-topic={it.topic}>{TOPIC_LABEL[it.topic]}</span>
+          <time datetime={it.published ?? undefined}>{fmtDate(it.published)}</time>
+        </p>
+        <a class="title" href={it.url} target="_blank" rel="noopener" title={it.title}>
+          {it.title}<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <p class="bottom mono">
+          <span class="host">{h}</span>
+          {it.category === 'hn' && (
+            discuss
+              ? <a class="hn" href={discuss} target="_blank" rel="noopener">▲ {it.points} · {it.comments} {it.comments === 1 ? 'comment' : 'comments'}<span class="sr-only"> on Hacker News (opens in a new tab)</span></a>
+              : <span class="hn">▲ {it.points} · {it.comments} {it.comments === 1 ? 'comment' : 'comments'}</span>
+          )}
+        </p>
+      </li>
+    );
+  })}
+</ol>
+<script is:inline>
+  // Apply the remembered view before first paint, so there's no layout jump.
+  try { var v = localStorage.getItem('bh-news-view'); if (v === 'compact') document.getElementById('news-feed').dataset.view = 'compact'; } catch (e) {}
+</script>
+
+<style>
+  .feed { display: grid; gap: var(--s-3); }
+
+  /* ---------- tiles ---------- */
+  .feed[data-view='tiles'] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); }
+  .feed[data-view='tiles'] .card {
+    position: relative; display: flex; flex-direction: column; gap: var(--s-2);
+    padding: var(--s-4); min-height: 9.5rem;
+    background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    transition: border-color 0.15s, transform 0.2s var(--ease), background 0.15s;
+  }
+  .feed[data-view='tiles'] .card:hover { border-color: var(--line-hover); transform: translateY(-2px); }
+  .feed[data-view='tiles'] .card:focus-within { border-color: var(--accent-line); }
+  .feed[data-view='tiles'] .title {
+    font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--text-1);
+    display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  /* whole tile clicks through to the article; the HN link sits above it */
+  .feed[data-view='tiles'] .title::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .feed[data-view='tiles'] .bottom { margin-top: auto; }
+  .feed[data-view='tiles'] .hn { position: relative; z-index: 1; }
+
+  /* ---------- compact list ---------- */
+  .feed[data-view='compact'] { gap: 0; border-top: 1px solid var(--line); }
+  .feed[data-view='compact'] .card {
+    display: grid; grid-template-columns: 8.75rem minmax(0, 1fr) auto; align-items: center; gap: var(--s-4);
+    padding: 0.55rem var(--s-2); border-bottom: 1px solid var(--line); transition: background 0.15s;
+  }
+  .feed[data-view='compact'] .card:hover { background: var(--hover-row); }
+  .feed[data-view='compact'] .top { flex-direction: row-reverse; justify-content: flex-end; }
+  .feed[data-view='compact'] .title {
+    font-size: 0.9375rem; font-weight: 450; color: var(--text-1);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .feed[data-view='compact'] .bottom { justify-content: flex-end; }
+  .feed[data-view='compact'] .host { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- shared bits ---------- */
+  .top, .bottom { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-xs); color: var(--text-3); }
+  .top time { white-space: nowrap; }
+  .title { transition: color 0.15s; }
+  .title:hover { color: var(--accent-strong); }
+  .hn { color: var(--text-3); white-space: nowrap; }
+  a.hn:hover { color: var(--accent-strong); }
+  .topic {
+    font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.15rem 0.45rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text-2);
+  }
+  .topic[data-topic='ai'] { color: var(--accent-text); border-color: var(--accent-line); }
+  .topic[data-topic='aws'] { color: var(--hn); border-color: color-mix(in srgb, var(--hn) 45%, transparent); }
+  .topic[data-topic='business'] { color: var(--text-1); }
+
+  @media (max-width: 40rem) {
+    .feed[data-view='tiles'] .card { min-height: 0; padding: var(--s-3) var(--s-4); }
+    .feed[data-view='tiles'] { gap: var(--s-2); }
+    .feed[data-view='compact'] .card { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); padding-block: 0.65rem; }
+    .feed[data-view='compact'] .top { flex-direction: row; justify-content: flex-start; order: 2; }
+    .feed[data-view='compact'] .title { white-space: normal; order: 1; }
+    .feed[data-view='compact'] .bottom { display: none; }
+  }
+</style>
