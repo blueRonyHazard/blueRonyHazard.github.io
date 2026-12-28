@@ -6,7 +6,7 @@
 /*
  * Two palettes, chosen per visitor by the date in their own browser
  * (see the inline script in src/layouts/Base.astro):
- *   default  -> blue palette (Blue Bell, Baltic Blue, Deep Space Blue, Yale Blue)
+ *   default  -> teal palette (Ink Black, Jet Black, Dark Teal 1-3) with a Blue Bell accent
  *   festive  -> 1 Nov to 1 Jan, dark (Hunter Green, Sage, Yellow Green, Floral White, Flag Red, Wine Plum)
  * Preview either with ?season=festive or ?season=default on any page.
  *
@@ -17,12 +17,13 @@
 :root {
   color-scheme: dark;
 
-  /* palette: blue (default) */
-  --blue-bell: #3e92cc;
-  --baltic-blue: #2a628f;
-  --deep-space-blue: #13293d;
-  --deep-space-blue-2: #16324f;
-  --yale-blue: #18435a;
+  /* palette: teal (default, rest of the year) */
+  --ink-black: #002029;
+  --jet-black: #00303d;
+  --dark-teal: #004052;
+  --dark-teal-2: #005066;
+  --dark-teal-3: #00607a;
+  --blue-bell: #3e92cc; /* accent, kept from the earlier palette */
 
   /* palette: festive */
   --hunter-green: #386641;
@@ -33,33 +34,33 @@
   --wine-plum: #782832;
 
   /* surfaces, darkest to lightest */
-  --bg-0: var(--deep-space-blue);
-  --bg-1: var(--deep-space-blue-2);
-  --bg-2: var(--yale-blue);
-  --bg-3: #1f4f6f; /* Yale Blue 60% + Baltic Blue 40% */
+  --bg-0: var(--ink-black);
+  --bg-1: var(--jet-black);
+  --bg-2: var(--dark-teal);
+  --bg-3: var(--dark-teal-2);
 
   /* 1px lines */
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.15);
-  --line-hover: rgba(255, 255, 255, 0.24);
+  --line-hover: var(--dark-teal-3);
 
-  /* text */
+  /* text (teal-tinted; text-3 stays above 4.5:1 up to Dark Teal) */
   --text-1: #eceef2;
-  --text-2: #b4c6d6;
-  --text-3: #8aa4b9;
+  --text-2: #b3cfd6;
+  --text-3: #8fb3bb;
 
   /* accent */
   --accent: var(--blue-bell);
-  --accent-text: #78b3db;   /* Blue Bell + 30% white */
-  --accent-strong: #a8cee8; /* hover */
+  --accent-text: #8cc3ea;   /* Blue Bell lightened, 6:1 on Dark Teal */
+  --accent-strong: #b5d9f2; /* hover */
   --accent-soft: rgba(62, 146, 204, 0.16);
   --accent-line: rgba(62, 146, 204, 0.45);
   --accent-2: var(--blue-bell);
   --on-accent: #071420;
 
   /* chrome */
-  --glow: radial-gradient(60rem 30rem at 85% -10%, rgba(62, 146, 204, 0.14), transparent 60%);
-  --header-bg: rgba(19, 41, 61, 0.82);
+  --glow: radial-gradient(60rem 30rem at 85% -10%, rgba(0, 96, 122, 0.45), transparent 60%);
+  --header-bg: rgba(0, 32, 41, 0.84);
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   --hover-row: rgba(255, 255, 255, 0.03);
 
