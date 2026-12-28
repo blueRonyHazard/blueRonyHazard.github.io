@@ -7,7 +7,7 @@
  * Two palettes, chosen per visitor by the date in their own browser
  * (see the inline script in src/layouts/Base.astro):
  *   default  -> blue palette (Blue Bell, Baltic Blue, Deep Space Blue, Yale Blue)
- *   festive  -> 1 Nov to 1 Jan, light (Floral White, Hunter Green, Flag Red, Wine Plum, Sage, Yellow Green)
+ *   festive  -> 1 Nov to 1 Jan, dark (Hunter Green, Sage, Yellow Green, Floral White, Flag Red, Wine Plum)
  * Preview either with ?season=festive or ?season=default on any page.
  *
  * --accent       large text, buttons, icons, focus rings
@@ -24,7 +24,7 @@
   --deep-space-blue-2: #16324f;
   --yale-blue: #18435a;
 
-  /* palette: festive (light) */
+  /* palette: festive */
   --hunter-green: #386641;
   --sage-green: #6a994e;
   --yellow-green: #a7c957;
@@ -94,46 +94,41 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* festive: 1 November to 1 January. A light theme: the reds are only readable
-   on Floral White (Flag Red 5.4:1, Wine Plum 9.2:1); on Hunter Green they fail.
-   Sage and Yellow Green are too pale for text, so they're used for markers,
-   the background glow and the snow. */
+/* festive: 1 November to 1 January. Dark, on Hunter Green deepened to near-black.
+   Flag Red is dark itself, so it carries the large headline word, buttons (white
+   text, 5.8:1) and markers (3.2:1); links use Yellow Green (9.8:1). Wine Plum is
+   too dark for text here, so it only tints the background glow. */
 :root[data-season='festive'] {
-  color-scheme: light;
+  --bg-0: #0c160e; /* Hunter Green, 78% towards black */
+  --bg-1: #111f14; /* 70% */
+  --bg-2: #16291a; /* 60% */
+  --bg-3: #1c3320; /* 50% */
 
-  --bg-0: var(--floral-white);
-  --bg-1: #fffdf8;
-  --bg-2: #f0ebe0; /* Floral White, one step darker */
-  --bg-3: #e6dfd0;
+  --line: rgba(106, 153, 78, 0.18);      /* Sage Green */
+  --line-strong: rgba(106, 153, 78, 0.32);
+  --line-hover: rgba(106, 153, 78, 0.5);
 
-  --line: rgba(56, 102, 65, 0.14);      /* Hunter Green */
-  --line-strong: rgba(56, 102, 65, 0.26);
-  --line-hover: rgba(56, 102, 65, 0.42);
-
-  --text-1: #1f3324; /* Hunter Green, deepened for body text */
-  --text-2: #3f5a44;
-  --text-3: #5c6f5e;
+  --text-1: var(--floral-white);
+  --text-2: #c8d2c0;
+  --text-3: #93a68b;
 
   --accent: var(--flag-red);
-  --accent-text: var(--wine-plum);
-  --accent-strong: #561c24; /* hover */
-  --accent-soft: rgba(201, 24, 44, 0.08);
-  --accent-line: rgba(201, 24, 44, 0.35);
-  --accent-2: var(--hunter-green);
+  --accent-text: var(--yellow-green);
+  --accent-strong: #c4dc8a; /* hover, Yellow Green lightened */
+  --accent-soft: rgba(167, 201, 87, 0.12);
+  --accent-line: rgba(167, 201, 87, 0.4);
+  --accent-2: var(--flag-red);
   --on-accent: #ffffff;
 
   --glow:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(167, 201, 87, 0.22), transparent 60%),
-    radial-gradient(30rem 18rem at 5% 0%, rgba(201, 24, 44, 0.06), transparent 70%);
-  --header-bg: rgba(251, 247, 239, 0.86);
-  --shadow: 0 10px 30px rgba(31, 51, 36, 0.14);
-  --hover-row: rgba(56, 102, 65, 0.05);
+    radial-gradient(60rem 30rem at 85% -10%, rgba(56, 102, 65, 0.45), transparent 60%),
+    radial-gradient(34rem 20rem at 5% 0%, rgba(120, 40, 50, 0.28), transparent 70%);
+  --header-bg: rgba(12, 22, 14, 0.84);
+  --hover-row: rgba(167, 201, 87, 0.05);
 
-  --ok: #386641;
-  --err: #c9182c;
-  --hn: #b4440c;
+  --ok: var(--yellow-green);
 
-  --snow: 106, 153, 78; /* Sage Green, as r,g,b for the snow canvas */
+  --snow: 251, 247, 239; /* Floral White */
 }
 
 /* ------------------------------------------------------------------ base */
