@@ -1,0 +1,34 @@
+---
+import { education } from '../data/data.js';
+---
+<ol class="rows timeline">
+  {education.map((e) => (
+    <li class="edu" id={`edu-${e.slug}`} data-explore>
+      <p class="when mono">
+        <time>{e.start}</time> – <time>{e.end}</time>
+      </p>
+      <div>
+        <h3>
+          {e.degree}
+          <span class="at">{e.institution}</span>
+        </h3>
+        {e.location && <p class="meta mono">{e.location}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  /* Same rhythm as the experience timeline, so the two sections line up. */
+  .edu {
+    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s-5);
+    padding: var(--s-5) var(--s-2);
+  }
+  .when { font-size: var(--fs-xs); color: var(--text-3); padding-top: 0.2rem; white-space: nowrap; }
+  h3 { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
+  .at { display: block; font-weight: 400; color: var(--text-2); font-size: var(--fs-base); margin-top: 0.15rem; }
+  .meta { font-size: var(--fs-xs); color: var(--text-3); margin-top: var(--s-2); }
+  @media (max-width: 40rem) {
+    .edu { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  }
+</style>

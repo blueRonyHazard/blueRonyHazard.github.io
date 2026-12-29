@@ -1,5 +1,5 @@
 ---
-import { profile, projects, experience, skills, links } from '../data/data.js';
+import { profile, projects, experience, education, skills, links } from '../data/data.js';
 // Everything the terminal can print comes from data.js, so it never drifts
 // from the rest of the site.
 const data = {
@@ -7,7 +7,8 @@ const data = {
   links,
   skills,
   projects: projects.map((p) => ({ name: p.name, summary: p.summary, href: p.links[0]?.href ?? '' })),
-  experience: experience.map((e) => ({ role: e.role, company: e.company, start: e.start, end: e.end, kind: e.kind })),
+  experience: experience.map((e) => ({ role: e.role, company: e.company, start: e.start, end: e.end, })),
+  education: education.map((e) => ({ degree: e.degree, institution: e.institution, start: e.start, end: e.end })),
 };
 ---
 <section class="term" aria-labelledby="term-title">
@@ -55,6 +56,7 @@ const data = {
       ...[
         ['whoami', 'who I am'],
         ['experience', 'where I have worked'],
+        ['education', 'where I studied'],
         ['projects', 'things I have built'],
         ['skills', 'what I work with'],
         ['contact', 'how to reach me'],
@@ -66,7 +68,9 @@ const data = {
       line(span('o-dim', `${D.profile.team} · ${D.profile.location} · ${D.profile.years} years`)),
     ],
     experience: () => D.experience.map((e: any) =>
-      line(span('o-dim', `${e.start} – ${e.end}`.padEnd(22)), e.kind === 'education' ? span('o-k', e.role) : `${e.role} · `, e.kind === 'education' ? '' : span('o-hi', e.company))),
+      line(span('o-dim', `${e.start} – ${e.end}`.padEnd(22)), `${e.role} · `, span('o-hi', e.company))),
+    education: () => D.education.map((e: any) =>
+      line(span('o-dim', `${e.start} – ${e.end}`.padEnd(22)), `${e.degree} · `, span('o-hi', e.institution))),
     projects: () => D.projects.map((p: any) => line(span('o-k', p.name.padEnd(12)), p.href ? link(p.href, 'open ↗') : '')),
     skills: () => D.skills.map((s: any) => line(span('o-k', s.group.padEnd(11)), s.items.join(', '))),
     contact: () => [

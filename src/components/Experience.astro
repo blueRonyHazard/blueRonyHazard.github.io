@@ -7,7 +7,7 @@ const showDrafts = import.meta.env.DEV;
   {experience.map((job) => {
     const bullets = job.highlights.filter((h) => h.text || showDrafts);
     return (
-      <li class:list={['job', { edu: job.kind === 'education' }]} id={`exp-${job.slug}`} data-explore>
+      <li class="job" id={`exp-${job.slug}`} data-explore>
         <p class="when mono">
           <time>{job.start}</time> – <time>{job.end}</time>
         </p>
@@ -29,7 +29,6 @@ const showDrafts = import.meta.env.DEV;
             </ul>
           )}
         </div>
-        {job.kind === 'education' && <span class="kind mono">Education</span>}
       </li>
     );
   })}
@@ -37,7 +36,7 @@ const showDrafts = import.meta.env.DEV;
 
 <style>
   .job {
-    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: var(--s-5);
+    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s-5);
     padding: var(--s-5) var(--s-2);
   }
   .when { font-size: var(--fs-xs); color: var(--text-3); padding-top: 0.2rem; white-space: nowrap; }
@@ -55,15 +54,7 @@ const showDrafts = import.meta.env.DEV;
     border-radius: var(--radius-sm); padding: 0.35rem 0.6rem 0.35rem 1.4rem;
   }
   .bullets li.draft::before { left: 0.6rem; top: 1em; }
-  .edu h3 { font-weight: 500; }
-  .kind {
-    font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text);
-    border: 1px solid var(--accent-line); border-radius: 999px; padding: 0.2rem 0.55rem; height: fit-content;
-  }
   @media (max-width: 40rem) {
-    .job { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); }
-    .when { grid-column: 1; }
-    .what { grid-column: 1 / -1; grid-row: 2; }
-    .kind { grid-column: 2; grid-row: 1; }
+    .job { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   }
 </style>

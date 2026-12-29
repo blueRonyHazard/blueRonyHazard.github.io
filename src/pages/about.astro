@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
 import Skills from '../components/Skills.astro';
 import Explorer from '../components/Explorer.astro';
 import type { ExplorerNode } from '../lib/explorer';
-import { profile, experience, skills } from '../data/data.js';
+import { profile, experience, education, skills } from '../data/data.js';
 import { slugify } from '../lib/slug';
 
 // The explorer is built from the same data as the page, so it can't drift.
@@ -14,6 +15,7 @@ const tree: ExplorerNode[] = [
     kind: 'folder', name: 'experience', target: 'experience',
     children: experience.map((e) => ({ name: `${e.slug}.md`, target: `exp-${e.slug}`, hint: `${e.role}, ${e.company}` })),
   },
+  ...education.map((e): ExplorerNode => ({ kind: 'file', name: 'education.md', target: 'education', hint: `${e.degree}, ${e.institution}` })).slice(0, 1),
   {
     kind: 'folder', name: 'skills', target: 'skills',
     children: skills.map((s) => ({ name: `${slugify(s.group)}.txt`, target: `skill-${slugify(s.group)}`, hint: s.group })),
@@ -38,6 +40,11 @@ const tree: ExplorerNode[] = [
       <section class="section" id="experience" aria-labelledby="exp-title">
         <div class="section-head"><h2 id="exp-title">Experience</h2></div>
         <Experience />
+      </section>
+
+      <section class="section" id="education" aria-labelledby="edu-title">
+        <div class="section-head"><h2 id="edu-title">Education</h2></div>
+        <Education />
       </section>
 
       <section class="section" id="skills" aria-labelledby="skills-title">

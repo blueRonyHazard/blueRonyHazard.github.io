@@ -88,8 +88,7 @@ export const academic = [
 ];
 
 // ---------------------------------------------------------------------------
-// Experience, newest first (sorted by end date, so the 2019 degree sits above
-// the 2018 internship).
+// Experience: jobs only, newest first. Education has its own list below.
 //
 // slug: short id, shown as <slug>.md in the About page's file explorer.
 // highlights: one bullet per object.
@@ -100,7 +99,6 @@ export const academic = [
 // ---------------------------------------------------------------------------
 export const experience = [
   {
-    kind: 'work',
     slug: 'aws', // file name in the About page explorer
     company: 'Amazon Web Services',
     role: 'Software Development Engineer II',
@@ -118,7 +116,6 @@ export const experience = [
     ],
   },
   {
-    kind: 'work',
     slug: 'microsoft', // file name in the About page explorer
     company: 'Microsoft',
     role: 'Software Engineer II',
@@ -134,7 +131,6 @@ export const experience = [
     ],
   },
   {
-    kind: 'work',
     slug: 'samsung', // file name in the About page explorer
     company: 'Samsung R&D Institute',
     role: 'Senior Software Engineer',
@@ -150,18 +146,6 @@ export const experience = [
     ],
   },
   {
-    kind: 'education',
-    slug: 'iit-dhanbad', // file name in the About page explorer
-    company: 'IIT (Indian School of Mines) Dhanbad',
-    role: 'B.Tech, Computer Science and Engineering',
-    team: '',
-    location: 'Dhanbad, India',
-    start: '2015',
-    end: '2019',
-    highlights: [],
-  },
-  {
-    kind: 'work',
     slug: 'samsung-intern', // file name in the About page explorer
     company: 'Samsung R&D Institute',
     role: 'Software Development Intern',
@@ -173,6 +157,20 @@ export const experience = [
       { text: '', hint: 'Internship: what you built and the result' },
       // { text: 'Built unsupervised anomaly detection for eNodeB logs, cutting analysis time from 7 hours to 55 minutes at 90% accuracy.' },
     ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Education, newest first. Shown in its own section on the About page.
+// ---------------------------------------------------------------------------
+export const education = [
+  {
+    slug: 'iit-dhanbad',
+    institution: 'IIT (Indian School of Mines) Dhanbad',
+    degree: 'B.Tech, Computer Science and Engineering',
+    location: 'Dhanbad, India',
+    start: '2015',
+    end: '2019',
   },
 ];
 
